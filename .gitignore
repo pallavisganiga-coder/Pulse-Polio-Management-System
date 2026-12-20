@@ -4,3 +4,5 @@ __pycache__/
 venv/
 .env
 pulse_polio.db
+app_backup.py
+migrate_data.py

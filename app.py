@@ -3,6 +3,7 @@ from flask import Flask, render_template, request, session, redirect, url_for, s
 import sqlite3
 import csv
 import io
+import psycopg
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.pdfgen import canvas
 from reportlab.lib import colors
@@ -10,9 +11,11 @@ from datetime import date, datetime
 import os
 from dotenv import load_dotenv
 load_dotenv()
+def get_db_connection():
+    return psycopg.connect(os.getenv('DATABASE_URL'))
 
 app = Flask(__name__)
-app.secret_key = '7da15d4ecd91063f28d7bdc09cbee71a25303145612b2088964a5132ef667e83'
+app.secret_key = os.getenv('SECRET_KEY')
 
 # Create database and table
 def init_db():
@@ -102,11 +105,49 @@ def init_db():
     conn.commit()
     conn.close()
 
+def init_postgres_db():
+    conn = get_db_connection()
+
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS admin (
+            id INTEGER PRIMARY KEY,
+            username TEXT NOT NULL,
+            password TEXT NOT NULL
+        )
+    """)
+
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS centres (
+            id SERIAL PRIMARY KEY,
+            centre_name TEXT NOT NULL,
+            location TEXT NOT NULL,
+            contact TEXT
+        )
+    """)
+
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS children (
+            id SERIAL PRIMARY KEY,
+            parent_name TEXT NOT NULL,
+            mobile TEXT NOT NULL,
+            email TEXT NOT NULL,
+            address TEXT,
+            child_name TEXT NOT NULL,
+            dob TEXT NOT NULL,
+            gender TEXT NOT NULL,
+            centre TEXT NOT NULL,
+            vaccination_status TEXT DEFAULT 'Pending'
+        )
+    """)
+
+    conn.commit()
+    conn.close()
 
 # Home page
 @app.route('/')
 def home():
     return render_template('index.html')
+
 
 
 # Child registration
@@ -125,13 +166,13 @@ def register():
         gender = request.form['gender']
         centre = request.form['centre']
 
-        conn = sqlite3.connect('pulse_polio.db')
+        conn = get_db_connection()
 
         conn.execute('''
             INSERT INTO children
             (parent_name, mobile, email, address,
              child_name, dob, gender, centre)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
         ''', (parent_name, mobile, email, address,
               child_name, dob, gender, centre))
 
@@ -147,6 +188,7 @@ def register():
     return render_template('register.html')
 
 
+
 # Admin Login
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -156,10 +198,10 @@ def login():
         username = request.form['username']
         password = request.form['password']
 
-        conn = sqlite3.connect('pulse_polio.db')
+        conn = get_db_connection()
 
         admin = conn.execute(
-            "SELECT * FROM admin WHERE username=?",
+            "SELECT * FROM admin WHERE username=%s",
             (username,)
         ).fetchone()
 
@@ -179,6 +221,8 @@ def login():
 
     return render_template('login.html')
 
+
+
 # Change Admin Password
 @app.route('/change_password', methods=['GET', 'POST'])
 def change_password():
@@ -192,7 +236,7 @@ def change_password():
         new_password = request.form['new_password']
         confirm_password = request.form['confirm_password']
 
-        conn = sqlite3.connect('pulse_polio.db')
+        conn = get_db_connection()
 
         admin = conn.execute(
             "SELECT * FROM admin WHERE id=1"
@@ -224,7 +268,7 @@ def change_password():
         hashed_password = generate_password_hash(new_password)
 
         conn.execute(
-            "UPDATE admin SET password=? WHERE id=1",
+            "UPDATE admin SET password=%s WHERE id=1",
             (hashed_password,)
         )
 
@@ -249,6 +293,7 @@ def logout():
 
 
 
+
 @app.route('/admin')
 def admin():
 
@@ -259,22 +304,22 @@ def admin():
     status_filter = request.args.get('status', '')
     centre_filter = request.args.get('centre', '')
 
-    conn = sqlite3.connect('pulse_polio.db')
+    conn = get_db_connection()
 
     # Build search and filter query
     query = "SELECT * FROM children WHERE 1=1"
     params = []
 
     if search:
-        query += " AND child_name LIKE ?"
+        query += " AND child_name LIKE %s"
         params.append('%' + search + '%')
 
     if status_filter:
-        query += " AND vaccination_status = ?"
+        query += " AND vaccination_status = %s"
         params.append(status_filter)
 
     if centre_filter:
-        query += " AND centre = ?"
+        query += " AND centre = %s"
         params.append(centre_filter)
 
     children = conn.execute(query, params).fetchall()
@@ -343,6 +388,7 @@ def admin():
         centre_filter=centre_filter
     )
 
+
 # Add Vaccination Centre
 @app.route('/add_centre', methods=['GET', 'POST'])
 def add_centre():
@@ -356,11 +402,11 @@ def add_centre():
         location = request.form['location']
         contact = request.form['contact']
 
-        conn = sqlite3.connect('pulse_polio.db')
+        conn = get_db_connection()
 
         conn.execute(
             """INSERT INTO centres (centre_name, location, contact)
-               VALUES (?, ?, ?)""",
+               VALUES (%s, %s, %s)""",
             (centre_name, location, contact)
         )
 
@@ -378,7 +424,7 @@ def manage_centres():
     if not session.get('admin'):
         return redirect(url_for('login'))
 
-    conn = sqlite3.connect('pulse_polio.db')
+    conn = get_db_connection()
 
     centres = conn.execute(
         "SELECT * FROM centres ORDER BY id DESC"
@@ -391,6 +437,7 @@ def manage_centres():
         centres=centres
     )
 
+
 # Delete Vaccination Centre
 @app.route('/delete_centre/<int:id>', methods=['POST'])
 def delete_centre(id):
@@ -398,10 +445,10 @@ def delete_centre(id):
     if not session.get('admin'):
         return redirect(url_for('login'))
 
-    conn = sqlite3.connect('pulse_polio.db')
+    conn = get_db_connection()
 
     conn.execute(
-        "DELETE FROM centres WHERE id=?",
+        "DELETE FROM centres WHERE id=%s",
         (id,)
     )
 
@@ -417,7 +464,7 @@ def edit_centre(id):
     if not session.get('admin'):
         return redirect(url_for('login'))
 
-    conn = sqlite3.connect('pulse_polio.db')
+    conn = get_db_connection()
 
     if request.method == 'POST':
 
@@ -426,19 +473,25 @@ def edit_centre(id):
         contact = request.form['contact']
 
         old_centre = conn.execute(
-            "SELECT centre_name FROM centres WHERE id=?",(id,)
+            "SELECT centre_name FROM centres WHERE id=%s",
+            (id,)
         ).fetchone()
+
+        if old_centre is None:
+            conn.close()
+            return "Vaccination centre not found", 404
+
         old_centre_name = old_centre[0]
 
         conn.execute(
             """UPDATE centres
-               SET centre_name=?, location=?, contact=?
-               WHERE id=?""",
+               SET centre_name=%s, location=%s, contact=%s
+               WHERE id=%s""",
             (centre_name, location, contact, id)
         )
 
         conn.execute(
-            "UPDATE children SET centre=? WHERE centre=?",
+            "UPDATE children SET centre=%s WHERE centre=%s",
             (centre_name, old_centre_name)
         )
 
@@ -448,7 +501,8 @@ def edit_centre(id):
         return redirect(url_for('manage_centres'))
 
     centre = conn.execute(
-        "SELECT * FROM centres WHERE id=?", (id,)
+        "SELECT * FROM centres WHERE id=%s",
+        (id,)
     ).fetchone()
 
     conn.close()
@@ -465,7 +519,7 @@ def edit_child(id):
     if not session.get('admin'):
         return redirect(url_for('login'))
 
-    conn = sqlite3.connect('pulse_polio.db')
+    conn = get_db_connection()
 
     if request.method == 'POST':
 
@@ -483,10 +537,10 @@ def edit_child(id):
 
         conn.execute('''
             UPDATE children
-            SET parent_name=?, mobile=?, email=?,
-                address=?, child_name=?, dob=?,
-                gender=?, centre=?
-            WHERE id=?
+            SET parent_name=%s, mobile=%s, email=%s,
+                address=%s, child_name=%s, dob=%s,
+                gender=%s, centre=%s
+            WHERE id=%s
         ''', data)
 
         conn.commit()
@@ -495,7 +549,7 @@ def edit_child(id):
         return redirect(url_for('admin'))
 
     child = conn.execute(
-        "SELECT * FROM children WHERE id=?", (id,)
+        "SELECT * FROM children WHERE id=%s", (id,)
     ).fetchone()
 
     conn.close()
@@ -512,10 +566,10 @@ def delete_child(id):
     if not session.get('admin'):
         return redirect(url_for('login'))
 
-    conn = sqlite3.connect('pulse_polio.db')
+    conn = get_db_connection()
 
     conn.execute(
-        "DELETE FROM children WHERE id=?",
+        "DELETE FROM children WHERE id=%s",
         (id,)
     )
 
@@ -523,6 +577,7 @@ def delete_child(id):
     conn.close()
 
     return redirect(url_for('admin'))
+
 
 # Update Vaccination Status
 @app.route('/update_status/<int:id>', methods=['POST'])
@@ -533,10 +588,10 @@ def update_status(id):
 
     status = request.form['vaccination_status']
 
-    conn = sqlite3.connect('pulse_polio.db')
+    conn = get_db_connection()
 
     conn.execute(
-        "UPDATE children SET vaccination_status=? WHERE id=?",
+        "UPDATE children SET vaccination_status=%s WHERE id=%s",
         (status, id)
     )
 
@@ -546,7 +601,6 @@ def update_status(id):
     return redirect(url_for('admin'))
 
 
-
 # Generate Vaccination Certificate
 @app.route('/certificate/<int:id>')
 def generate_certificate(id):
@@ -554,10 +608,10 @@ def generate_certificate(id):
     if not session.get('admin'):
         return redirect(url_for('login'))
 
-    conn = sqlite3.connect('pulse_polio.db')
+    conn = get_db_connection()
 
     child = conn.execute(
-        "SELECT * FROM children WHERE id=?", (id,)
+        "SELECT * FROM children WHERE id=%s", (id,)
     ).fetchone()
 
     conn.close()
@@ -699,11 +753,12 @@ def generate_certificate(id):
     output.seek(0)
 
     return send_file(
-    output,
-    mimetype='application/pdf',
-    as_attachment=False,
-    download_name='Vaccination_Certificate.pdf'
+        output,
+        mimetype='application/pdf',
+        as_attachment=False,
+        download_name='Vaccination_Certificate.pdf'
     )
+
 
 # Export Child Records to CSV
 @app.route('/export')
@@ -712,7 +767,7 @@ def export_csv():
     if not session.get('admin'):
         return redirect(url_for('login'))
 
-    conn = sqlite3.connect('pulse_polio.db')
+    conn = get_db_connection()
 
     children = conn.execute("""
         SELECT id, parent_name, mobile, email, address,
@@ -744,6 +799,7 @@ def export_csv():
         download_name='Pulse_Polio_Records.csv'
     )
 
+
 # Export Child Records to PDF
 @app.route('/export_pdf')
 def export_pdf():
@@ -751,7 +807,7 @@ def export_pdf():
     if not session.get('admin'):
         return redirect(url_for('login'))
 
-    conn = sqlite3.connect('pulse_polio.db')
+    conn = get_db_connection()
 
     children = conn.execute("""
         SELECT id, parent_name, mobile, child_name,
@@ -791,9 +847,12 @@ def export_pdf():
         1 for child in children
         if child[7] == 'Not Vaccinated'
     )
+
     percentage = round((vaccinated / total) * 100) if total > 0 else 0
+
     pdf.setFont("Helvetica-Bold", 11)
     pdf.drawString(40, height - 70, "Vaccination Summary")
+
     pdf.setFont("Helvetica", 10)
     pdf.drawString(40, height - 90, "Total Children: " + str(total))
     pdf.drawString(200, height - 90, "Vaccinated: " + str(vaccinated))
@@ -847,5 +906,5 @@ def export_pdf():
     )
 
 if __name__ == '__main__':
-    init_db()
+    init_postgres_db()
     app.run(debug=False)

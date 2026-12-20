@@ -2,3 +2,4 @@ Flask
 reportlab
 gunicorn
 python-dotenv
+psycopg[binary]
