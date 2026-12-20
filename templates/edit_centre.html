@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Vaccination Centre</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-container">
+
+        <section class="records-section">
+
+            <h2>Edit Vaccination Centre</h2>
+
+            <form method="POST">
+
+                <label>Centre Name</label>
+                <input type="text" name="centre_name"
+                       value="{{ centre[1] }}" required>
+
+                <label>Location</label>
+                <input type="text" name="location"
+                       value="{{ centre[2] }}" required>
+
+                <label>Contact Number</label>
+                <input type="text" name="contact"
+                       value="{{ centre[3] }}">
+
+                <button type="submit" class="submit-btn">
+                    Update Centre
+                </button>
+
+            </form>
+
+            <br>
+
+            <a href="/manage_centres" class="reset-btn">
+                Back to Manage Centres
+            </a>
+
+        </section>
+
+    </div>
+
+</body>
+</html>

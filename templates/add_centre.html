@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Vaccination Centre</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="admin-container">
+
+        <section class="dashboard-section">
+
+            <h2>Add Vaccination Centre</h2>
+
+            <form method="POST" action="/add_centre">
+
+                <label>Centre Name</label>
+                <input type="text"
+                       name="centre_name"
+                       placeholder="Enter centre name"
+                       required>
+
+                <br><br>
+
+                <label>Location</label>
+                <input type="text"
+                       name="location"
+                       placeholder="Enter centre location"
+                       required>
+
+                <br><br>
+
+                <label>Contact Number</label>
+                <input type="text"
+                       name="contact"
+                       placeholder="Enter contact number">
+
+                <br><br>
+
+                <button type="submit" class="search-btn">
+                    Add Centre
+                </button>
+
+                <a href="/manage_centres" class="reset-btn">
+                    Back
+                </a>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</body>
+</html>

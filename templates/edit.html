@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Child Details</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <h1>Edit Child Details</h1>
+
+    <form method="POST">
+
+        <label>Parent Name:</label>
+        <input type="text" name="parent_name"
+        value="{{ child[1] }}" required>
+
+        <label>Mobile Number:</label>
+        <input type="tel" name="mobile"
+        value="{{ child[2] }}" required>
+
+        <label>Email:</label>
+        <input type="email" name="email"
+        value="{{ child[3] }}" required>
+
+        <label>Address:</label>
+        <textarea name="address">{{ child[4] }}</textarea>
+
+        <label>Child Name:</label>
+        <input type="text" name="child_name"
+        value="{{ child[5] }}" required>
+
+        <label>Date of Birth:</label>
+        <input type="date" name="dob"
+        value="{{ child[6] }}" required>
+
+        <label>Gender:</label>
+        <select name="gender" required>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Vaccination Centre:</label>
+        <input type="text" name="centre"
+        value="{{ child[8] }}" required>
+
+        <button type="submit">Update Details</button>
+
+    </form>
+
+    <a href="/admin">Back to Dashboard</a>
+
+</body>
+</html>
