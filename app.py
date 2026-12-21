@@ -143,8 +143,14 @@ def init_postgres_db():
     conn.commit()
     conn.close()
 
-# Home page
+# Welcome Dashboard
 @app.route('/')
+def welcome():
+    return render_template('welcome.html')
+
+
+# Home page
+@app.route('/home')
 def home():
     return render_template('index.html')
 
@@ -199,7 +205,16 @@ def register():
             parent_name=parent_name
         )
 
-    return render_template('register.html')
+    conn = get_db_connection()
+    centres = conn.execute(
+        "SELECT centre_name FROM centres ORDER BY centre_name"
+    ).fetchall()
+    conn.close()
+    return render_template(
+        'register.html',
+        today=date.today().isoformat(),
+        centres=centres
+    )
 
 
 

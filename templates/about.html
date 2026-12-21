@@ -1,40 +1,156 @@
-
 <!DOCTYPE html>
 <html>
 <head>
     <title>About - Pulse Polio</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}?v=3">
 </head>
-<body>
+
+<body class="about-page">
 
     <nav class="navbar">
         <h2>Pulse Polio</h2>
+
         <ul>
             <li><a href="{{ url_for('home') }}">Home</a></li>
-            <li><a href="{{ url_for('about') }}">About</a></li>
+
+            <li>
+                <a href="{{ url_for('about') }}"
+                   class="{% if request.endpoint == 'about' %}active{% endif %}">
+                    About
+                </a>
+            </li>
+
             <li><a href="{{ url_for('centres_page') }}">Vaccination Centres</a></li>
             <li><a href="{{ url_for('contact') }}">Contact</a></li>
             <li><a href="{{ url_for('login') }}">Login</a></li>
         </ul>
     </nav>
 
-    <h1>About Pulse Polio</h1>
+    <!-- Introduction -->
 
-    <section id="about">
-        <p>
-            The Pulse Polio Management System is a web-based
-            application designed to manage child registration,
-            vaccination records and vaccination centre information.
+    <section class="about-hero">
+
+        <div class="about-intro">
+
+            <span class="about-label">ABOUT OUR PROJECT</span>
+
+            <h1>About Pulse Polio</h1>
+
+            <h2>Every Child Deserves a Healthy Future!</h2>
+
+            <p>
+                Pulse Polio Management System is a web-based application
+                designed to simplify child registration and vaccination
+                record management.
+            </p>
+
+            <p>
+                It helps parents register their children, access
+                vaccination centre information and supports administrators
+                in managing child records and monitoring vaccination status.
+            </p>
+
+        </div>
+
+        <div class="about-highlight">
+            <div class="highlight-icon">💙</div>
+            <h2>Healthy Children</h2>
+            <p>Building a healthier future through vaccination awareness.</p>
+        </div>
+
+    </section>
+
+    <!-- Objectives -->
+
+    <section class="about-section">
+        <h2>Our Objectives</h2>
+        <p class="about-subtitle">
+            Our goals towards better vaccination management.
+        </p>
+        <div class="about-cards">
+            <div class="about-card">
+                <div class="about-icon">📋</div>
+                <h3>Easy Registration</h3>
+                <p>
+                    Simplify the child registration process and maintain
+                    accurate information.
+                </p>
+            </div>
+            <div class="about-card">
+                <div class="about-icon">📊</div>
+                <h3>Better Record Management</h3>
+                <p>
+                    Maintain organised child records and make information
+                    easily accessible.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <div class="about-icon">💉</div>
+                <h3>Vaccination Monitoring</h3>
+                <p>
+                    Help administrators track vaccination status and
+                    monitor vaccination progress.
+                </p>
+            </div>
+
+            <div class="about-card">
+                <div class="about-icon">💙</div>
+                <h3>Vaccination Awareness</h3>
+                <p>
+                    Encourage awareness about the importance of polio
+                    vaccination for every child.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+
+    <section class="about-section benefits-section">
+
+        <h2>Key Benefits</h2>
+
+        <p class="about-subtitle">
+            Making vaccination record management easier and more organised.
         </p>
 
+        <div class="benefits-list">
+
+            <div>✓ Easy and simple child registration</div>
+
+            <div>✓ Organised vaccination records</div>
+
+            <div>✓ Quick access to vaccination centre details</div>
+
+            <div>✓ Easy monitoring of vaccination status</div>
+
+            <div>✓ Secure administrator login</div>
+
+        </div>
+
+    </section>
+
+    <!-- Mission -->
+
+    <section class="about-mission">
+
+        <h2>Our Mission 💙</h2>
+
         <p>
-            It helps administrators maintain child records,
-            monitor vaccination status and manage vaccination centres.
+            To support a healthier future by making child registration,
+            vaccination information and record management simple,
+            accessible and organised.
         </p>
+
+        <h3>Together Towards a Polio-Free Future!</h3>
+
     </section>
 
     <footer class="main-footer">
         <p>© 2026 Pulse Polio Management System</p>
+        <p>Protecting children through polio vaccination awareness.</p>
     </footer>
 
 </body>

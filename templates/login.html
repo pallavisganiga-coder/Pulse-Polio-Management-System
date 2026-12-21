@@ -1,36 +1,62 @@
-
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Admin Login</title>
+    <title>Admin Login - Pulse Polio</title>
+
     <link rel="stylesheet"
     href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
 
-    <h1>Admin Login</h1>
+<body class="login-page">
 
-    <form method="POST" action="/login">
+    <div class="login-container">
 
-        <label>Username:</label><br>
-        <input type="text" name="username"
-        placeholder="Enter username" required>
-        <br><br>
+        <div class="login-header">
+            <h1>Pulse Polio</h1>
+            <p>Admin Login Portal</p>
+        </div>
 
-        <label>Password:</label><br>
-        <input type="password" name="password"
-        placeholder="Enter password" required>
-        <br><br>
+        <div class="login-card">
 
-        <button type="submit">Login</button>
+            <h2>Welcome Back!</h2>
 
-        {% if error %}
-            <p style="color:red">{{ error }}</p>
-        {% endif %}
+            <p class="login-subtitle">
+                Login to access the administration dashboard.
+            </p>
 
-    </form>
+            <form method="POST" action="{{ url_for('login') }}">
 
-    <a href="/">Back to Home</a>
+                <label>Username</label>
+
+                <input type="text"
+                       name="username"
+                       placeholder="Enter your username"
+                       required>
+
+                <label>Password</label>
+
+                <input type="password"
+                       name="password"
+                       placeholder="Enter your password"
+                       required>
+
+                <button type="submit" class="login-submit">
+                    Login to Dashboard
+                </button>
+
+                {% if error %}
+                    <p class="login-error">{{ error }}</p>
+                {% endif %}
+
+            </form>
+
+            <a href="{{ url_for('home') }}" class="back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
 
 </body>
 </html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome - Pulse Polio</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}?v=7">
+</head>
+
+<body class="welcome-page">
+
+    <nav class="navbar">
+        <h2>💙 Pulse Polio</h2>
+    </nav>
+
+    <section class="welcome-hero">
+
+        <div class="welcome-content">
+
+            <span class="welcome-label">
+                CHILD HEALTH & PROTECTION
+            </span>
+
+            <h1>
+                Welcome to <br>
+                <span>Pulse Polio</span>
+            </h1>
+
+            <h2>Together Towards a Polio-Free Future!</h2>
+
+            <p>
+                A simple and organised platform for child
+                registration, vaccination centre information
+                and vaccination record management.
+            </p>
+
+            <div class="welcome-buttons">
+                <a href="{{ url_for('home') }}"
+                    class="welcome-btn primary-btn">
+                    Enter Website →
+                </a>
+            </div>
+        </div>
+
+        <div class="welcome-highlight">
+
+            <div class="welcome-icon">👶💙</div>
+
+            <h2>Every Child Matters</h2>
+
+            <p>
+                Protecting children's health through
+                vaccination awareness and organised records.
+            </p>
+
+        </div>
+
+    </section>
+
+    <footer class="main-footer">
+        <p>© 2026 Pulse Polio Management System</p>
+        <p>Protecting children through polio vaccination awareness.</p>
+    </footer>
+
+</body>
+</html>

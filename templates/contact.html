@@ -1,43 +1,152 @@
-
 <!DOCTYPE html>
 <html>
 <head>
     <title>Contact - Pulse Polio</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}?v=6">
 </head>
 
-<body>
+<body class="contact-page">
 
     <nav class="navbar">
         <h2>Pulse Polio</h2>
+
         <ul>
             <li><a href="{{ url_for('home') }}">Home</a></li>
             <li><a href="{{ url_for('about') }}">About</a></li>
             <li><a href="{{ url_for('centres_page') }}">Vaccination Centres</a></li>
-            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+
+            <li>
+                <a href="{{ url_for('contact') }}"
+                   class="{% if request.endpoint == 'contact' %}active{% endif %}">
+                    Contact
+                </a>
+            </li>
+
             <li><a href="{{ url_for('login') }}">Login</a></li>
         </ul>
     </nav>
 
-    <h1>Contact Us</h1>
+    <!-- Contact Introduction -->
 
-    <section id="contact">
-        <h2>Get in Touch</h2>
+    <section class="contact-hero">
 
-        <p>
-            For information about child registration and
-            polio vaccination, please contact your
-            nearest vaccination centre.
+        <div class="contact-intro">
+
+            <span class="contact-label">WE ARE HERE TO HELP</span>
+
+            <h1>Contact Us</h1>
+
+            <h2>Together for a Healthier Tomorrow!</h2>
+
+            <p>
+                Have questions about child registration or
+                polio vaccination centres? Explore our
+                Pulse Polio Management System to find
+                the information you need.
+            </p>
+
+            <a href="{{ url_for('register') }}" class="hero-btn">
+                Register Your Child →
+            </a>
+
+        </div>
+
+        <div class="contact-highlight">
+
+            <div class="contact-icon">💙</div>
+
+            <h2>Your Child's Health Matters</h2>
+
+            <p>
+                Every step towards vaccination awareness
+                helps build a healthier future for children.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Contact Information -->
+
+    <section class="contact-information">
+
+        <h2>How Can We Help You?</h2>
+
+        <p class="contact-subtitle">
+            Explore the information available through our system.
         </p>
 
+        <div class="contact-cards">
+
+            <div class="contact-card">
+                <div class="contact-card-icon">👶</div>
+
+                <h3>Child Registration</h3>
+
+                <p>
+                    Register your child by submitting
+                    the required parent and child details.
+                </p>
+
+                <a href="{{ url_for('register') }}">
+                    Register Now →
+                </a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-card-icon">🏥</div>
+
+                <h3>Vaccination Centres</h3>
+
+                <p>
+                    Explore vaccination centre information
+                    and learn how to select a centre.
+                </p>
+
+                <a href="{{ url_for('centres_page') }}">
+                    Explore Centres →
+                </a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-card-icon">🔐</div>
+
+                <h3>Administrator Access</h3>
+
+                <p>
+                    Administrators can log in to manage
+                    registrations and vaccination records.
+                </p>
+
+                <a href="{{ url_for('login') }}">
+                    Admin Login →
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Closing Message -->
+
+    <section class="contact-message">
+
+        <h2>Thank You for Your Support! 💙</h2>
+
         <p>
-            Thank you for supporting the Pulse Polio
-            vaccination programme.
+            Together, we can support vaccination awareness
+            and work towards a healthier future for every child.
         </p>
+
+        <h3>Protect Every Child, Build a Healthy Future!</h3>
+
     </section>
 
     <footer class="main-footer">
         <p>© 2026 Pulse Polio Management System</p>
+        <p>Protecting children through polio vaccination awareness.</p>
     </footer>
 
 </body>
