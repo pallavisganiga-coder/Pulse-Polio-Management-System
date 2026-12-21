@@ -148,6 +148,20 @@ def init_postgres_db():
 def home():
     return render_template('index.html')
 
+# About Page
+@app.route('/about')
+def about():
+    return render_template('about.html')
+
+# Vaccination Centres Page
+@app.route('/centres')
+def centres_page():
+    return render_template('centres.html')
+
+# Contact Page
+@app.route('/contact')
+def contact():
+    return render_template('contact.html')
 
 
 # Child registration

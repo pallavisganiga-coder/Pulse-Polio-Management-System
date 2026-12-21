@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact - Pulse Polio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>Pulse Polio</h2>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('centres_page') }}">Vaccination Centres</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            <li><a href="{{ url_for('login') }}">Login</a></li>
+        </ul>
+    </nav>
+
+    <h1>Contact Us</h1>
+
+    <section id="contact">
+        <h2>Get in Touch</h2>
+
+        <p>
+            For information about child registration and
+            polio vaccination, please contact your
+            nearest vaccination centre.
+        </p>
+
+        <p>
+            Thank you for supporting the Pulse Polio
+            vaccination programme.
+        </p>
+    </section>
+
+    <footer class="main-footer">
+        <p>© 2026 Pulse Polio Management System</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vaccination Centres - Pulse Polio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>Pulse Polio</h2>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('centres_page') }}">Vaccination Centres</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            <li><a href="{{ url_for('login') }}">Login</a></li>
+        </ul>
+    </nav>
+
+    <h1>Vaccination Centres</h1>
+
+    <section id="centres">
+        <h2>Find a Vaccination Centre</h2>
+
+        <p>
+            Our Pulse Polio Management System helps parents
+            register their children at vaccination centres.
+        </p>
+
+        <p>
+            Please register your child and select an available
+            vaccination centre.
+        </p>
+
+        <a href="{{ url_for('register') }}">
+            <button>Register Child</button>
+        </a>
+    </section>
+
+    <footer class="main-footer">
+        <p>© 2026 Pulse Polio Management System</p>
+    </footer>
+
+</body>
+</html>

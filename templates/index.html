@@ -1,37 +1,80 @@
-
 <!DOCTYPE html>
 <html>
 <head>
     <title>Pulse Polio Management System</title>
-    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=3">
 </head>
 
-<body>
+<body class="home-page">
 
     <nav class="navbar">
         <h2>Pulse Polio</h2>
 
         <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Vaccination Centres</a></li>
-            <li><a href="#">Contact</a></li>
-            <li><a href="#">Login</a></li>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('centres_page') }}">Vaccination Centres</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            <li><a href="{{ url_for('login') }}">Login</a></li>
         </ul>
     </nav>
 
-    <h1>Pulse Polio Management System</h1>
+    <section class="modern-hero">
+        <div class="hero-content">
+            <span class="hero-label">CHILD HEALTH & VACCINATION</span>
+            <h1>
+                Together Towards a
+                <span>Polio-Free Future</span>
+            </h1>
+            <p>
+                Every drop matters. Protect your child through timely
+                polio vaccination and help build a healthier tomorrow.
+            </p>
 
-    <h2>Welcome to our Website</h2>
+            <a href="{{ url_for('register') }}" class="hero-btn">
+                Register Your Child →
+            </a>
 
-    <p>
-        Protecting children through
-        polio vaccination awareness.
-    </p>
+            <div class="hero-note">
+                Protecting children. Building healthier communities.
+            </div>
+        </div>
+    </section>
 
-    <a href="{{ url_for('register') }}">
-        <button>Register Child</button>
-    </a>
+    <section class="features-section">
+        <h2>Our Services</h2>
+        <p class="features-subtitle">
+            Making polio vaccination management easier and more accessible.
+        </p>
+        <div class="features-container">
+            <div class="feature-card">
+                <h3>👶 Child Registration</h3>
+                <p>
+                    Easily register your child for polio vaccination
+                    and maintain important details.
+                </p>
+            </div>
+            <div class="feature-card">
+                <h3>🏥 Vaccination Centres</h3>
+                <p>
+                    Find vaccination centres and access
+                    centre-related information.
+                </p>
+            </div>
+            <div class="feature-card">
+                <h3>💉 Vaccination Tracking</h3>
+                <p>
+                    Monitor vaccination records and
+                    check the vaccination status of children.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <p>© 2026 Pulse Polio Management System</p>
+        <p>Protecting children through polio vaccination awareness.</p>
+    </footer>
 
 </body>
 </html>

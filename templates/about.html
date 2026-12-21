@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About - Pulse Polio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>Pulse Polio</h2>
+        <ul>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('about') }}">About</a></li>
+            <li><a href="{{ url_for('centres_page') }}">Vaccination Centres</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            <li><a href="{{ url_for('login') }}">Login</a></li>
+        </ul>
+    </nav>
+
+    <h1>About Pulse Polio</h1>
+
+    <section id="about">
+        <p>
+            The Pulse Polio Management System is a web-based
+            application designed to manage child registration,
+            vaccination records and vaccination centre information.
+        </p>
+
+        <p>
+            It helps administrators maintain child records,
+            monitor vaccination status and manage vaccination centres.
+        </p>
+    </section>
+
+    <footer class="main-footer">
+        <p>© 2026 Pulse Polio Management System</p>
+    </footer>
+
+</body>
+</html>

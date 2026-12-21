@@ -1,7 +1,7 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f0f8ff;
+    background: #f5fbfc;
     text-align: center;
     margin: 0;
     padding: 50px;
@@ -43,6 +43,9 @@ button:hover {
     align-items: center;
     padding: 10px 30px;
     margin: -50px -50px 50px -50px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .navbar h2 {
@@ -726,4 +729,236 @@ form button.delete-btn {
 .admin-header > div:last-child a {
     white-space: nowrap;
     box-sizing: border-box;
+}
+
+#about,
+#centres,
+#contact {
+    text-align: left;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#about h2,
+#centres h2,
+#contact h2 {
+    text-align: left;
+}
+
+/* Homepage Footer */
+
+.main-footer {
+    background-color: #087e8b;
+    color: white;
+    padding: 15px;
+    margin: 40px -50px -50px -50px;
+    margin-top: auto;
+    text-align: center;
+}
+
+.main-footer p {
+    color: white;
+    font-size: 14px;
+    margin: 8px;
+}
+html {
+    scroll-behavior: smooth;
+}
+
+#about,
+#centres,
+#contact {
+    scroll-margin-top: 90px;
+}
+
+/* Improved Homepage Banner */
+
+.home-banner {
+    width: 95%;
+    max-width: 1100px;
+    margin: 30px auto;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 80, 90, 0.18);
+    background-color: white;
+}
+
+.home-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* Homepage Background */
+/* Modern Homepage Background */
+.home-page {
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #f0fafa 50%,
+        #e3f5f5 100%
+    );
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Modern Homepage Hero */
+
+.modern-hero {
+    min-height: 500px;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 50px 40px;
+    display: flex;
+    align-items: center;
+    text-align: left;
+}
+
+.hero-content {
+    max-width: 650px;
+    padding: 20px;
+    background: transparent;
+}
+
+.hero-label {
+    display: inline-block;
+    color: #087e8b;
+    background: #dff4f2;
+    padding: 9px 16px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.hero-content h1 {
+    color: #183b45;
+    font-size: 52px;
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.hero-content h1 span {
+    color: #087e8b;
+    display: block;
+}
+
+.hero-content p {
+    color: #52656b;
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 580px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: #087e8b;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: #065f68;
+    transform: translateY(-2px);
+}
+
+.hero-note {
+    color: #687b80;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+/* Homepage Services Section */
+
+.features-section {
+    max-width: 1200px;
+    margin: 70px auto;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.features-section h2 {
+    color: #183b45;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.features-subtitle {
+    color: #687b80;
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+.features-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 80, 90, 0.08);
+    border-top: 4px solid #087e8b;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 25px rgba(0, 80, 90, 0.15);
+}
+
+.feature-card h3 {
+    color: #087e8b;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: #687b80;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Homepage Responsive Design */
+
+@media (max-width: 900px) {
+    .features-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-content h1 {
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px;
+    }
+
+    .modern-hero {
+        padding: 30px 10px;
+        min-height: auto;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .features-container {
+        grid-template-columns: 1fr;
+    }
 }
