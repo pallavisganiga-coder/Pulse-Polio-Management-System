@@ -1,4 +1,3 @@
-
 /* ==========================================
    PULSE POLIO MANAGEMENT SYSTEM
    NAVY BLUE + LAVENDER + WHITE THEME
@@ -1473,74 +1472,91 @@ form h3 {
 ========================================== */
 
 .admin-body {
-    background: #f3f5fc;
+    background: #f3f4f6;
+    color: #172554;
+    padding: 25px;
     font-family: Arial, sans-serif;
-    margin: 0;
-    color: var(--text);
 }
 
 .admin-container {
-    width: 94%;
+    width: 100%;
     max-width: 1500px;
     margin: auto;
 }
 
+/* Dashboard Header */
+
 .admin-header {
-    background: linear-gradient(120deg, var(--navy), var(--primary-dark));
-    color: white;
-    padding: 25px 30px;
-    margin-top: 20px;
-    border-radius: 14px;
+    background: linear-gradient(135deg, #172554, #3949AB);
+    color: #ffffff;
+    padding: 28px 32px;
+    border-radius: 18px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
-    box-shadow: var(--shadow);
+    gap: 20px;
+    box-shadow: 0 8px 25px rgba(23, 37, 84, 0.15);
 }
 
 .admin-header h1 {
-    margin: 0;
-    font-size: 32px;
-    font-weight: 900;
-    color: white !important;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    color: #ffffff;
+    font-size: 27px;
+    margin: 0 0 8px;
 }
 
 .admin-header p {
-    margin-bottom: 0;
-    color: #e0e5ff;
+    color: #e0e7ff;
+    font-size: 14px;
+    margin: 0;
 }
 
-.admin-header > div:last-child {
+.admin-header-actions {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    gap: 12px;
     flex-wrap: wrap;
-    gap: 10px;
 }
 
-.admin-header > div:last-child a {
-    white-space: nowrap;
-    box-sizing: border-box;
-}
-
-.logout-btn {
-    background: white;
-    color: var(--navy);
-    padding: 10px 20px;
-    border-radius: 6px;
+.admin-header .export-btn {
+    background: #ffffff;
+    color: #172554;
     text-decoration: none;
-    font-weight: bold;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
 }
 
-.logout-btn:hover {
-    background: var(--lavender-light);
-    color: var(--primary);
+.admin-header .logout-btn {
+    background: #A5B4FC;
+    color: #172554;
+    text-decoration: none;
+    padding: 11px 19px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
 }
 
-.logout-container {
-    text-align: right;
-    padding: 15px 30px;
+/* Dashboard Welcome */
+
+.dashboard-welcome {
+    background: linear-gradient(135deg, #ffffff, #eef0ff);
+    border: 1px solid #e0e7ff;
+    border-radius: 16px;
+    padding: 25px 28px;
+}
+
+.dashboard-welcome h2 {
+    color: #172554;
+    margin: 0 0 9px;
+    font-size: 23px;
+}
+
+.dashboard-welcome p,
+.dashboard-description {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
 }
 
 /* Dashboard Sections */
@@ -1548,129 +1564,296 @@ form h3 {
 .dashboard-section,
 .filter-section,
 .records-section {
-    background: white;
+    background: #ffffff;
     padding: 25px;
     margin-top: 25px;
-    border-radius: 14px;
-    box-shadow: var(--shadow);
-    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(23, 37, 84, 0.06);
+    border: 1px solid #e5e7eb;
 }
 
-.dashboard-section h2,
-.filter-section h2,
-.records-section h2 {
-    color: var(--primary);
+.dashboard-section > h2,
+.filter-section > h2,
+.records-header h2 {
+    color: #172554;
+    font-size: 21px;
     margin-top: 0;
+    margin-bottom: 10px;
 }
 
-/* Dashboard Statistics */
+/* Statistics Cards */
 
 .dashboard-stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    margin: 30px auto;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 22px;
 }
 
 .stat-box {
-    background: linear-gradient(135deg, #eef0ff, #fafaff);
+    background: #f5f6ff;
+    border: 1px solid #e0e7ff;
+    border-left: 5px solid #3949AB;
+    border-radius: 13px;
     padding: 22px;
-    border-radius: 12px;
-    text-align: center;
-    border-left: 5px solid var(--primary);
-    box-shadow: 0 4px 14px rgba(23, 37, 84, 0.06);
-    transition: 0.3s;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .stat-box:hover {
     transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(23, 37, 84, 0.09);
 }
 
 .stat-box h3 {
-    color: var(--text);
-    font-size: 15px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 13px;
 }
 
 .stat-box h2 {
-    color: var(--primary);
+    color: #172554;
     font-size: 30px;
-    margin-bottom: 0;
+    margin: 0;
 }
 
 .vaccinated-box {
-    border-left-color: #28a745;
-    background: #e8f5e9;
+    background: #eef2ff;
+    border-left-color: #3949AB;
 }
 
 .pending-box {
-    border-left-color: #e9a23b;
-    background: #fff7e8;
+    background: #f5f3ff;
+    border-left-color: #8b5cf6;
 }
 
 .not_vaccinated-box {
-    border-left-color: var(--danger);
-    background: #ffebee;
+    background: #fef2f2;
+    border-left-color: #dc3545;
 }
 
-/* Search and Filters */
+/* Chart */
 
-.filter-form {
+.chart-container {
+    background: #fafaff;
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid #e5e7eb;
+}
+
+/* Vaccination Progress */
+
+.progress-summary {
+    background: #f5f6ff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 18px;
+}
+
+.progress-summary p {
+    color: #172554;
+    font-size: 15px;
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+.progress-summary strong {
+    color: #3949AB;
+    font-size: 20px;
+    margin-left: 5px;
+}
+
+.progress-container {
+    width: 100%;
+    height: 13px;
+    background: #e0e7ff;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #3949AB, #A5B4FC);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+/* ==========================================
+   ADMIN SEARCH AND FILTER
+   CLEAN RESPONSIVE DESIGN
+========================================== */
+
+.admin-container .filter-section {
+    background: #ffffff;
+    padding: 24px;
+    margin: 25px 0;
+    border-radius: 16px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 18px rgba(23, 37, 84, 0.06);
+}
+
+.admin-container .filter-heading {
+    margin-bottom: 20px;
+}
+
+.admin-container .filter-heading h2 {
+    color: #172554;
+    font-size: 23px;
+    margin: 0 0 6px;
+}
+
+.admin-container .filter-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Filter Form */
+
+.admin-container .filter-section .filter-form {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    text-align: left;
+
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.2fr auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.admin-container .filter-section .filter-group {
     display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.admin-container .filter-section .filter-group label {
+    display: block;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.admin-container .filter-section .filter-group input,
+.admin-container .filter-section .filter-group select {
+    width: 100%;
+    height: 44px;
+    min-width: 0;
+    margin: 0;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #172554;
+    font-size: 14px;
+}
+
+.admin-container .filter-section .filter-group input:focus,
+.admin-container .filter-section .filter-group select:focus {
+    outline: none;
+    border-color: #3949ab;
+    box-shadow: 0 0 0 3px rgba(57, 73, 171, 0.12);
+}
+
+/* Search Input */
+
+.admin-container .filter-section .search-input-wrapper {
+    width: 100%;
+}
+
+.admin-container .filter-section .search-input-wrapper input {
+    padding-left: 12px;
+}
+
+.admin-container .filter-section .search-icon {
+    display: none;
+}
+
+/* Search and Reset Buttons */
+
+.admin-container .filter-section .filter-buttons {
+    display: flex;
     align-items: center;
+    gap: 8px;
+    white-space: nowrap;
 }
 
-.filter-form input,
-.filter-form select {
-    padding: 12px;
-    border: 1px solid #d4d9e8;
-    border-radius: 6px;
-    background: white;
-}
-
-.filter-form input {
-    flex: 1;
-    min-width: 180px;
-}
-
-.filter-form select {
-    min-width: 190px;
-}
-
-.search-btn,
-.update-btn {
-    background: var(--primary);
-    color: white;
-    border: none;
-    padding: 11px 16px;
-    border-radius: 6px;
-}
-
-.reset-btn {
-    background: #e9ebf5;
-    color: var(--navy);
-    padding: 11px 16px;
-    border-radius: 6px;
+.admin-container .filter-section .filter-buttons .search-btn,
+.admin-container .filter-section .filter-buttons .reset-btn {
+    height: 44px;
+    padding: 0 15px;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
     text-decoration: none;
+    box-sizing: border-box;
+    cursor: pointer;
 }
 
-/* Records Header */
+.admin-container .filter-section .filter-buttons .search-btn {
+    background: #3949ab;
+    color: #ffffff;
+    border: none;
+}
+
+.admin-container .filter-section .filter-buttons .search-btn:hover {
+    background: #283593;
+    transform: translateY(-1px);
+}
+
+.admin-container .filter-section .filter-buttons .reset-btn {
+    background: #eef2ff;
+    color: #3949ab;
+    border: 1px solid #c7d2fe;
+}
+
+.admin-container .filter-section .filter-buttons .reset-btn:hover {
+    background: #e0e7ff;
+}
+
+/* ==========================================
+   RECORDS HEADER AND EXPORT BUTTONS
+========================================== */
 
 .records-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 15px;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
-.records-header > div {
+.records-header h2 {
+    margin-bottom: 5px;
+}
+
+.records-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    max-width: 100%;
+    gap: 10px;
+}
+
+.records-actions .export-btn {
+    background: #3949AB;
+    color: #ffffff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .export-btn {
@@ -1690,46 +1873,63 @@ form h3 {
     background: var(--navy);
 }
 
-/* Dashboard Tables */
+/* ==========================================
+   DASHBOARD TABLES
+========================================== */
 
 .table-container {
     width: 100%;
     overflow-x: auto;
+    border-radius: 10px;
 }
 
 .admin-table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 1050px;
+    min-width: 850px;
     text-align: center;
 }
 
 .admin-table th {
-    background: linear-gradient(120deg, var(--navy), var(--primary));
-    color: white;
-    padding: 15px 12px;
-    font-size: 14px;
+    background: #172554;
+    color: #ffffff;
+    padding: 14px;
+    font-size: 13px;
+    text-align: left;
+    white-space: nowrap;
 }
 
 .admin-table td {
-    padding: 13px 10px;
-    border-bottom: 1px solid var(--border);
-    font-size: 14px;
+    padding: 13px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #334155;
+    font-size: 13px;
 }
 
 .admin-table tbody tr:hover {
     background: #f5f6ff;
 }
 
-.no-records {
-    text-align: center;
-    padding: 30px !important;
-    color: var(--muted);
+.admin-table select {
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 12px;
+    max-width: 150px;
 }
 
-/* Action Buttons */
+.no-records {
+    text-align: center;
+    padding: 25px !important;
+    color: #64748b !important;
+}
+
+/* ==========================================
+   ACTION BUTTONS
+========================================== */
 
 .action-cell {
+    min-width: 140px;
     text-align: center;
     vertical-align: middle;
     white-space: nowrap;
@@ -1743,26 +1943,34 @@ form h3 {
     min-height: 36px;
     padding: 7px 10px;
     margin: 3px;
-    background: var(--primary);
-    color: white;
+    background: #e0e7ff;
+    color: #172554;
     text-decoration: none;
     border: none;
-    border-radius: 5px;
-    font-size: 13px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
     appearance: none;
 }
 
 .action-btn:hover {
     background: var(--navy);
+    color: white;
 }
 
 .delete-btn {
-    background: var(--danger);
+    background: #fee2e2;
+    color: #b91c1c;
 }
 
 .delete-btn:hover {
     background: #b02a37;
+    color: white;
+}
+
+.delete-form {
+    display: inline-block;
 }
 
 td form {
@@ -1776,10 +1984,6 @@ td form {
     vertical-align: middle;
 }
 
-.delete-form {
-    display: inline;
-}
-
 .admin-table .action-cell > a,
 .admin-table .action-cell > form {
     display: inline-flex;
@@ -1789,7 +1993,9 @@ td form {
     margin: 3px;
 }
 
-/* Vaccination Status */
+/* ==========================================
+   VACCINATION STATUS
+========================================== */
 
 .status-form {
     display: flex;
@@ -1809,6 +2015,16 @@ td form {
 .admin-table .status-form .update-btn {
     height: 36px;
     box-sizing: border-box;
+}
+
+.update-btn {
+    background: #3949AB;
+    color: #ffffff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 5px;
 }
 
 .admin-table .status-form .update-btn {
@@ -1835,56 +2051,21 @@ td form {
     border-bottom: 1px solid var(--border);
 }
 
-/* Vaccination Progress */
-
-.progress-container {
-    width: 100%;
-    height: 25px;
-    background: #e8eaf2;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-top: 15px;
-}
-
-.progress-bar {
-    height: 100%;
-    background: linear-gradient(90deg, #28a745, #20c997);
-    border-radius: 20px;
-    transition: width 0.5s ease;
-}
-
-/* Edit Centre Form */
-
-.records-section form label {
-    display: block;
-    margin-top: 15px;
-    margin-bottom: 8px;
-    font-weight: bold;
-}
-
-.records-section form input {
-    display: block;
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 15px;
-}
-
-.records-section form button {
-    margin-top: 10px;
-}
-
-/* Admin Footer */
+/* ==========================================
+   ADMIN FOOTER
+========================================== */
 
 .admin-footer {
     text-align: center;
-    padding: 25px;
-    color: var(--muted);
+    padding: 25px 10px;
+    color: #64748b;
+    font-size: 13px;
 }
 
 .admin-footer a {
-    color: var(--primary);
+    color: #3949AB;
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 600;
 }
 
 /* ==========================================
@@ -1925,6 +2106,16 @@ td form {
     .home-hero-image {
         height: 360px;
     }
+
+    /* Admin filter tablet layout */
+
+    .admin-container .filter-section .filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+    .admin-container .filter-section .filter-buttons {
+        grid-column: 1 / -1;
+}
 }
 
 @media (max-width: 850px) {
@@ -2177,17 +2368,6 @@ td form {
         width: 100%;
     }
 
-    .filter-form {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .filter-form input,
-    .filter-form select {
-        width: 100%;
-        min-width: 0;
-    }
-
     .dashboard-section,
     .filter-section,
     .records-section {
@@ -2353,6 +2533,29 @@ td form {
         flex-direction: column;
         align-items: stretch;
     }
+
+    /* Admin filter mobile layout */
+
+.admin-container .filter-section {
+    padding: 18px 14px;
+}
+
+.admin-container .filter-section .filter-form {
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.admin-container .filter-section .filter-buttons {
+    grid-column: auto;
+    width: 100%;
+}
+
+.admin-container .filter-section .filter-buttons .search-btn,
+.admin-container .filter-section .filter-buttons .reset-btn {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+}
 }
 
 @media (max-width: 480px) {
@@ -2414,7 +2617,6 @@ td form {
         font-size: 25px;
     }
 }
-
 
 /* ==========================================
    MOBILE LOGIN & CHILD REGISTRATION FORMS
@@ -2492,7 +2694,6 @@ td form {
         margin-top: 20px;
         font-size: 14px;
     }
-
 
     /* CHILD REGISTRATION PAGE */
 
@@ -2600,6 +2801,6 @@ td form {
     .login-container {
         min-width: 0;
     }
-
 }
+
 

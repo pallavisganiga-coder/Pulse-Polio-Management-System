@@ -5,10 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="theme-color" content="#172554">
+
     <title>Pulse Polio | Admin Dashboard</title>
 
     <link rel="stylesheet"
-    href="{{ url_for('static', filename='css/style.css') }}">
+    href="{{ url_for('static', filename='css/style.css') }}?v=12">
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
@@ -17,24 +20,55 @@
     <div class="admin-container">
 
         <!-- Dashboard Header -->
+
         <header class="admin-header">
 
-            <div>
-                <h1>Pulse Polio Management</h1>
-                <p>Admin Dashboard | Child Vaccination Records</p>
+            <div class="admin-brand">
+                <h1>💙 Pulse Polio</h1>
+                <p>Administration & Management Portal</p>
             </div>
 
-            <div>
-                <a href="/change_password" class="export-btn">Change Password</a>
-                <a href="/logout" class="logout-btn">Logout</a>
+            <div class="admin-header-actions">
+
+                <a href="/change_password" class="export-btn">
+                    Change Password
+                </a>
+
+                <a href="/logout" class="logout-btn">
+                    Logout
+                </a>
+
             </div>
 
         </header>
 
+
+        <!-- Dashboard Welcome -->
+
+        <section class="dashboard-section">
+
+            <div class="dashboard-welcome">
+                <div>
+                    <h2>Welcome to Admin Dashboard</h2>
+                    <p>
+                        Monitor child registrations and vaccination
+                        activities from one place.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+
         <!-- Dashboard Statistics -->
+
         <section class="dashboard-section">
 
             <h2>Dashboard Overview</h2>
+
+            <p class="dashboard-description">
+                A quick overview of registration and vaccination records.
+            </p>
 
             <div class="dashboard-stats">
 
@@ -72,33 +106,80 @@
                     <h3>Not Vaccinated</h3>
                     <h2>{{ not_vaccinated }}</h2>
                 </div>
+
             </div>
 
         </section>
 
-        <!-- Vaccination Status Chart -->
+
+        <!-- Vaccination Chart -->
+
         <section class="dashboard-section">
+
             <h2>Vaccination Status Overview</h2>
-            <div style="width: 100%; max-width: 450px; margin: 20px auto;">
-                <canvas id="vaccinationChart"></canvas>
+
+            <p class="dashboard-description">
+                Visual representation of children's vaccination status.
+            </p>
+
+            <div class="chart-container"
+                 style="width: 100%; max-width: 450px; margin: 25px auto;">
+
+                <canvas id="vaccinationChart"
+                        aria-label="Child vaccination status chart">
+                </canvas>
+
             </div>
+
         </section>
 
-        <!-- Vaccination Progress Section -->
+
+        <!-- Vaccination Progress -->
+
         <section class="dashboard-section">
+
             <h2>Vaccination Progress</h2>
-            <p>Vaccination Completion:<strong>{{ vaccination_percentage }}%</strong></p>
-            <div class="progress-container">
-                <div class="progress-bar" style="width: {{ vaccination_percentage }}%;"></div>
+
+            <p class="dashboard-description">
+                Overall vaccination completion rate.
+            </p>
+
+            <div class="progress-summary">
+
+                <p>
+                    Vaccination Completion:
+                    <strong>{{ vaccination_percentage }}%</strong>
+                </p>
+
+                <div class="progress-container"
+                     role="progressbar"
+                     aria-valuenow="{{ vaccination_percentage }}"
+                     aria-valuemin="0"
+                     aria-valuemax="100">
+
+                    <div class="progress-bar"
+                         style="width: {{ vaccination_percentage }}%;">
+                    </div>
+
+                </div>
+
             </div>
+
         </section>
 
-        <!-- Recent Registrations Section -->
+
+        <!-- Recent Registrations -->
+
         <section class="dashboard-section">
 
             <div class="records-header">
+
                 <h2>Recent Registrations</h2>
-                <a href="#registered-children" class="export-btn">View All</a>
+
+                <a href="#registered-children" class="export-btn">
+                    View All Records
+                </a>
+
             </div>
 
             <div class="table-container">
@@ -145,79 +226,139 @@
 
         </section>
 
-        <!-- Search and Filter Section -->
-        <section class="filter-section">
 
-            <h2>Find Child Records</h2>
+        
+        <!-- Search and Filter -->
+
+        <section class="filter-section" id="search-filters">
+
+            <div class="filter-heading">
+                <div>
+                    <h2>Find Child Records</h2>
+                    <p class="dashboard-description">
+                        Quickly search and filter registered children.
+                    </p>
+                </div>
+            </div>
 
             <form method="GET" action="/admin" class="filter-form">
 
-                <input type="text"
-                       name="search"
-                       placeholder="Search child name"
-                       value="{{ search }}">
+                <div class="filter-group search-group">
+                    <label for="child-search">Search Child</label>
 
-                <select name="status">
+                    <div class="search-input-wrapper">
+                        <span class="search-icon">⌕</span>
 
-                    <option value="">All Vaccination Status</option>
+                        <input
+                            type="text"
+                            id="child-search"
+                            name="search"
+                            placeholder="Enter child's name..."
+                            value="{{ search }}"
+                        >
+                    </div>
+                </div>
 
-                    <option value="Pending"
-                    {% if status_filter == 'Pending' %}selected{% endif %}>
-                        Pending
-                    </option>
+                <div class="filter-group">
+                    <label for="status-filter">Vaccination Status</label>
 
-                    <option value="Vaccinated"
-                    {% if status_filter == 'Vaccinated' %}selected{% endif %}>
-                        Vaccinated
-                    </option>
+                    <select name="status" id="status-filter">
 
-                    <option value="Not Vaccinated"
-                    {% if status_filter == 'Not Vaccinated' %}selected{% endif %}>
-                        Not Vaccinated
-                    </option>
+                        <option value="">All Statuses</option>
 
-                </select>
+                        <option value="Pending"
+                        {% if status_filter == 'Pending' %}selected{% endif %}>
+                            Pending
+                        </option>
 
-                <select name="centre">
+                        <option value="Vaccinated"
+                        {% if status_filter == 'Vaccinated' %}selected{% endif %}>
+                            Vaccinated
+                        </option>
 
-                    <option value="">All Vaccination Centres</option>
+                        <option value="Not Vaccinated"
+                        {% if status_filter == 'Not Vaccinated' %}selected{% endif %}>
+                            Not Vaccinated
+                        </option>
 
-                    {% for centre in centre_list %}
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="centre-filter">Vaccination Centre</label>
+
+                    <select name="centre" id="centre-filter">
+
+                        <option value="">All Centres</option>
+
+                        {% for centre in centre_list %}
+
                         <option value="{{ centre[0] }}"
                         {% if centre_filter == centre[0] %}selected{% endif %}>
                             {{ centre[0] }}
                         </option>
-                    {% endfor %}
 
-                </select>
+                        {% endfor %}
 
-                <button type="submit" class="search-btn">
-                    Search / Filter
-                </button>
+                    </select>
+                </div>
 
-                <a href="/admin" class="reset-btn">Reset</a>
+                <div class="filter-buttons">
+
+                    <button type="submit" class="search-btn">
+                        <span>⌕</span> Search Records
+                    </button>
+
+                    <a href="/admin" class="reset-btn">
+                        ↻ Reset
+                    </a>
+
+                </div>
 
             </form>
 
         </section>
 
-        <!-- Records Section -->
+
+
+        <!-- Registered Children -->
+
         <section class="records-section" id="registered-children">
 
             <div class="records-header">
-                <h2>Registered Children</h2>
+
                 <div>
-                    <a href="/manage_centres" class="export-btn">Manage Vaccination Centres</a>
-                    <a href="/export" class="export-btn">Download CSV</a>
-                    <a href="/export_pdf" class="export-btn">Download PDF</a>
+                    <h2>Registered Children</h2>
+                    <p class="dashboard-description">
+                        Manage child registration and vaccination records.
+                    </p>
                 </div>
+
+                <div class="records-actions">
+
+                    <a href="/manage_centres" class="export-btn">
+                        Manage Centres
+                    </a>
+
+                    <a href="/export" class="export-btn">
+                        Download CSV
+                    </a>
+
+                    <a href="/export_pdf" class="export-btn">
+                        Download PDF
+                    </a>
+
+                </div>
+
             </div>
+
 
             <div class="table-container">
 
                 <table class="admin-table">
 
                     <thead>
+
                         <tr>
                             <th>ID</th>
                             <th>Parent Name</th>
@@ -229,6 +370,7 @@
                             <th>Vaccination Status</th>
                             <th>Action</th>
                         </tr>
+
                     </thead>
 
                     <tbody>
@@ -246,9 +388,12 @@
                             <td>{{ child[8] }}</td>
 
                             <td>
-                                <form action="/update_status/{{ child[0] }}"
-                                      method="POST"
-                                      class="status-form">
+
+                                <form
+                                    action="/update_status/{{ child[0] }}"
+                                    method="POST"
+                                    class="status-form"
+                                >
 
                                     <select name="vaccination_status">
 
@@ -274,16 +419,39 @@
                                     </button>
 
                                 </form>
+
                             </td>
 
                             <td class="action-cell">
-                                <a href="/edit/{{ child[0] }}"class="action-btn">Edit</a>
+
+                                <a href="/edit/{{ child[0] }}"
+                                   class="action-btn">
+                                    Edit
+                                </a>
+
                                 {% if child[9] == 'Vaccinated' %}
-                                    <a href="/certificate/{{ child[0] }}" class="action-btn">Certificate</a>
+
+                                <a href="/certificate/{{ child[0] }}"
+                                   class="action-btn">
+                                    Certificate
+                                </a>
+
                                 {% endif %}
-                                <form action="/delete/{{ child[0] }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this record?');" class="delete-form">
-                                    <button type="submit" class="action-btn delete-btn">Delete</button>
+
+                                <form
+                                    action="/delete/{{ child[0] }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Are you sure you want to delete this record?');"
+                                    class="delete-form"
+                                >
+
+                                    <button type="submit"
+                                            class="action-btn delete-btn">
+                                        Delete
+                                    </button>
+
                                 </form>
+
                             </td>
 
                         </tr>
@@ -291,9 +459,11 @@
                         {% else %}
 
                         <tr>
+
                             <td colspan="9" class="no-records">
                                 No child records found.
                             </td>
+
                         </tr>
 
                         {% endfor %}
@@ -306,22 +476,44 @@
 
         </section>
 
-        <!-- Footer -->
+
+        <!-- Dashboard Footer -->
+
         <footer class="admin-footer">
-            <a href="/">Back to Home</a>
-            <p>Pulse Polio Management System</p>
+
+            <a href="/">
+                ← Back to Home
+            </a>
+
+            <p>© 2026 Pulse Polio Management System</p>
+
+            <p>Protecting children through vaccination awareness.</p>
+
         </footer>
 
     </div>
+
+
+    <!-- Vaccination Chart Script -->
+
     <script>
+
         const ctx = document.getElementById('vaccinationChart');
+
         new Chart(ctx, {
+
             type: 'pie',
 
             data: {
-                labels: ['Vaccinated', 'Pending', 'Not Vaccinated'],
+
+                labels: [
+                    'Vaccinated',
+                    'Pending',
+                    'Not Vaccinated'
+                ],
 
                 datasets: [{
+
                     data: [
                         {{ vaccinated }},
                         {{ pending }},
@@ -329,32 +521,46 @@
                     ],
 
                     backgroundColor: [
-                        '#28a745',
-                        '#ff9800',
-                        '#dc3545'
+                        '#3949AB',
+                        '#A5B4FC',
+                        '#172554'
                     ],
 
-                    borderWidth: 2,
+                    borderWidth: 3,
                     borderColor: '#ffffff'
+
                 }]
+
             },
 
             options: {
+
                 responsive: true,
+                maintainAspectRatio: true,
 
                 plugins: {
+
                     legend: {
                         position: 'bottom'
                     },
 
                     title: {
                         display: true,
-                        text: 'Child Vaccination Status'
+                        text: 'Child Vaccination Status',
+                        color: '#172554',
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        }
                     }
+
                 }
+
             }
+
         });
+
     </script>
-    
+
 </body>
 </html>
