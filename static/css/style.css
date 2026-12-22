@@ -1,21 +1,26 @@
 
 /* ==========================================
    PULSE POLIO MANAGEMENT SYSTEM
-   PROFESSIONAL WEBSITE DESIGN
+   NAVY BLUE + LAVENDER + WHITE THEME
 ========================================== */
 
 :root {
-    --primary: #087e8b;
-    --deep: #075b66;
-    --dark: #173e50;
-    --blue: #3978d7;
-    --aqua: #d9f3f1;
-    --sky: #dceeff;
+    --primary: #3949ab;
+    --primary-dark: #283593;
+    --navy: #172554;
+    --navy-light: #263b70;
+    --lavender: #a5b4fc;
+    --lavender-light: #eef0ff;
+    --lavender-soft: #f5f5ff;
     --white: #ffffff;
-    --text: #526b78;
-    --muted: #71838d;
-    --border: #e0eeee;
-    --shadow: 0 8px 28px rgba(25, 75, 95, 0.09);
+    --background: #f5f6fc;
+    --text: #35415f;
+    --muted: #78829a;
+    --border: #e1e5f0;
+    --success: #198754;
+    --danger: #dc3545;
+    --warning: #f0a52b;
+    --shadow: 0 8px 28px rgba(23, 37, 84, 0.09);
     --radius: 16px;
 }
 
@@ -29,20 +34,20 @@ html {
 
 body {
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #eaf8ff, #e0f7f4, #dceeff);
-    color: var(--dark);
+    background: var(--background);
+    color: var(--text);
     margin: 0;
     padding: 50px;
     text-align: center;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    color: var(--navy);
 }
 
 h1 {
-    color: var(--primary);
     font-size: 36px;
-}
-
-h2 {
-    color: var(--dark);
 }
 
 p {
@@ -51,16 +56,20 @@ p {
     line-height: 1.7;
 }
 
+a {
+    transition: 0.3s ease;
+}
+
 /* ==========================================
    COMMON BUTTONS AND FORM ELEMENTS
 ========================================== */
 
 button {
-    background: linear-gradient(135deg, var(--primary), var(--blue));
-    color: white;
+    background: linear-gradient(135deg, var(--primary), var(--navy));
+    color: var(--white);
     padding: 12px 25px;
     border: none;
-    border-radius: 7px;
+    border-radius: 8px;
     cursor: pointer;
     font-size: 15px;
     font-weight: bold;
@@ -68,7 +77,7 @@ button {
 }
 
 button:hover {
-    background: var(--deep);
+    background: var(--primary-dark);
     transform: translateY(-2px);
 }
 
@@ -78,22 +87,24 @@ select {
     width: 100%;
     padding: 12px;
     margin-top: 8px;
-    border: 1px solid #cbdde2;
-    border-radius: 7px;
+    border: 1px solid #d4d9e8;
+    border-radius: 8px;
     font-family: Arial, sans-serif;
     font-size: 14px;
     outline: none;
+    background: var(--white);
+    color: var(--navy);
 }
 
 input:focus,
 textarea:focus,
 select:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(8, 126, 139, 0.10);
+    box-shadow: 0 0 0 3px rgba(57, 73, 171, 0.12);
 }
 
 form {
-    background: white;
+    background: var(--white);
     width: 400px;
     max-width: 100%;
     margin: 30px auto;
@@ -112,21 +123,21 @@ form h3 {
 ========================================== */
 
 .navbar {
-    background: linear-gradient(120deg, var(--deep), var(--primary));
-    color: white;
+    background: linear-gradient(120deg, var(--navy), var(--primary-dark));
+    color: var(--white);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 30px;
+    padding: 17px 30px;
     margin: -50px -50px 50px;
     position: sticky;
     top: 0;
     z-index: 1000;
-    box-shadow: 0 4px 15px rgba(0, 70, 80, 0.12);
+    box-shadow: 0 5px 18px rgba(23, 37, 84, 0.16);
 }
 
 .navbar h2 {
-    color: white;
+    color: var(--white);
     margin: 0;
 }
 
@@ -141,20 +152,20 @@ form h3 {
 }
 
 .navbar a {
-    color: white;
+    color: var(--white);
     text-decoration: none;
     font-size: 15px;
-    transition: 0.3s ease;
+    font-weight: 500;
 }
 
 .navbar a:hover {
-    color: #ffe082;
+    color: var(--lavender);
 }
 
 .navbar a.active {
-    color: #ffe082;
+    color: var(--lavender);
     font-weight: bold;
-    border-bottom: 2px solid #ffe082;
+    border-bottom: 2px solid var(--lavender);
     padding-bottom: 5px;
 }
 
@@ -163,8 +174,8 @@ form h3 {
 ========================================== */
 
 .main-footer {
-    background: linear-gradient(120deg, var(--deep), var(--primary));
-    color: white;
+    background: var(--navy);
+    color: var(--white);
     padding: 18px;
     margin: 40px -50px -50px;
     margin-top: auto;
@@ -172,173 +183,25 @@ form h3 {
 }
 
 .main-footer p {
-    color: white;
+    color: #dce2ff;
     font-size: 13px;
     margin: 5px;
 }
 
 /* ==========================================
-   HOME PAGE
-========================================== */
-
-.home-page {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #eaf8ff, #e0f7f4, #dceeff);
-    display: flex;
-    flex-direction: column;
-}
-
-.modern-hero {
-    min-height: 480px;
-    max-width: 1200px;
-    width: 100%;
-    margin: 30px auto;
-    padding: 50px 40px;
-    display: flex;
-    align-items: center;
-    text-align: left;
-}
-
-.hero-content {
-    max-width: 680px;
-    padding: 20px;
-}
-
-.hero-label {
-    display: inline-block;
-    color: var(--primary);
-    background: var(--aqua);
-    padding: 10px 18px;
-    border-radius: 25px;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1.5px;
-}
-
-.hero-content h1 {
-    color: var(--dark);
-    font-size: 52px;
-    line-height: 1.2;
-    margin: 25px 0;
-}
-
-.hero-content h1 span {
-    color: var(--primary);
-    display: block;
-}
-
-.hero-content p {
-    font-size: 17px;
-    line-height: 1.8;
-    max-width: 580px;
-}
-
-.hero-btn {
-    display: inline-block;
-    background: linear-gradient(135deg, var(--primary), var(--blue));
-    color: white;
-    padding: 15px 30px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: bold;
-    margin-top: 20px;
-    transition: 0.3s;
-}
-
-.hero-btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(8, 126, 139, 0.2);
-}
-
-.hero-note {
-    font-size: 14px;
-    margin-top: 25px;
-}
-
-/* Home Feature Cards */
-
-.features-section {
-    max-width: 1200px;
-    width: 100%;
-    margin: 50px auto;
-    padding: 35px 20px;
-    text-align: center;
-}
-
-.features-section h2 {
-    font-size: 32px;
-    color: var(--dark);
-}
-
-.features-subtitle {
-    color: var(--muted);
-    margin-bottom: 35px;
-}
-
-.features-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.feature-card {
-    background: white;
-    padding: 32px 25px;
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    border-top: 4px solid var(--primary);
-    transition: 0.3s ease;
-}
-
-.feature-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 12px 30px rgba(0, 80, 90, 0.14);
-}
-
-.feature-card h3 {
-    color: var(--primary);
-    font-size: 19px;
-}
-
-.feature-card p {
-    font-size: 15px;
-}
-
-/* Home Banner */
-
-.home-banner {
-    width: 95%;
-    max-width: 1100px;
-    margin: 30px auto;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    background: white;
-}
-
-.home-banner img {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: cover;
-}
-
-/* ==========================================
-   WELCOME PAGE - PREMIUM DESIGN
+   WELCOME PAGE
 ========================================== */
 
 .welcome-page {
     min-height: 100vh;
     margin: 0;
     padding: 0;
-    background: linear-gradient(135deg, #f0f9ff, #e2f5f3, #e5efff);
+    background: linear-gradient(135deg, #f5f6ff, #eef0ff, #ffffff);
     display: flex;
     flex-direction: column;
     overflow-x: hidden;
     font-family: Arial, sans-serif;
 }
-
-/* Premium Navigation */
 
 .premium-nav {
     min-height: 82px;
@@ -346,16 +209,16 @@ form h3 {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(255, 255, 255, 0.94);
-    border-bottom: 1px solid #e5eff2;
-    box-shadow: 0 4px 20px rgba(20, 70, 90, 0.05);
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 20px rgba(23, 37, 84, 0.05);
 }
 
 .brand {
     display: flex;
     align-items: center;
     gap: 12px;
-    color: var(--dark);
+    color: var(--navy);
     text-decoration: none;
     font-size: 25px;
     font-weight: 800;
@@ -368,7 +231,7 @@ form h3 {
     align-items: center;
     justify-content: center;
     color: white;
-    background: linear-gradient(135deg, var(--primary), var(--blue));
+    background: linear-gradient(135deg, var(--primary), var(--navy));
     border-radius: 12px;
     font-size: 25px;
 }
@@ -378,26 +241,26 @@ form h3 {
 }
 
 .nav-tagline {
-    color: #66808c;
+    color: var(--muted);
     font-size: 11px;
     letter-spacing: 2px;
     font-weight: bold;
 }
 
-/* Welcome Hero */
-
 .premium-hero {
-    width: 100%;
+    width: 90%;
     max-width: 1250px;
-    margin: auto;
-    padding: 65px 45px;
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
+    margin: 40px auto;
+    padding: 45px 0;
+    display: flex;
     align-items: center;
-    gap: 65px;
+    justify-content: space-between;
+    gap: 50px;
 }
 
 .premium-content {
+    flex: 1;
+    min-width: 0;
     text-align: left;
 }
 
@@ -406,7 +269,7 @@ form h3 {
     align-items: center;
     gap: 10px;
     padding: 11px 16px;
-    background: #e0f4f2;
+    background: var(--lavender-light);
     border-radius: 30px;
     color: var(--primary);
     font-size: 11px;
@@ -417,12 +280,12 @@ form h3 {
 .live-dot {
     width: 8px;
     height: 8px;
-    background: #13a88a;
+    background: var(--success);
     border-radius: 50%;
 }
 
 .premium-content h1 {
-    color: var(--dark);
+    color: var(--navy);
     font-size: 57px;
     line-height: 1.16;
     margin: 30px 0 20px;
@@ -450,19 +313,20 @@ form h3 {
     align-items: center;
     gap: 22px;
     padding: 17px 25px;
-    background: linear-gradient(135deg, var(--primary), var(--blue));
+    background: linear-gradient(135deg, var(--primary), var(--navy));
     color: white;
     text-decoration: none;
     font-size: 15px;
     font-weight: bold;
     border-radius: 9px;
-    box-shadow: 0 9px 22px rgba(8, 126, 139, 0.2);
+    box-shadow: 0 9px 22px rgba(57, 73, 171, 0.2);
     transition: 0.3s;
 }
 
 .premium-button:hover {
     transform: translateY(-4px);
-    box-shadow: 0 13px 25px rgba(8, 126, 139, 0.3);
+    box-shadow: 0 13px 25px rgba(57, 73, 171, 0.28);
+    background: var(--primary-dark);
 }
 
 .premium-button span {
@@ -480,7 +344,7 @@ form h3 {
     display: flex;
     align-items: center;
     gap: 9px;
-    color: #496570;
+    color: var(--text);
     font-size: 13px;
     font-weight: bold;
 }
@@ -490,15 +354,43 @@ form h3 {
     font-size: 22px;
 }
 
-/* Welcome Visual Card */
-
 .premium-visual {
-    min-height: 480px;
-    position: relative;
+    flex: 1;
+    min-width: 0;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    padding: 15px;
 }
+
+.premium-hero-image {
+    display: block;
+    width: 100%;
+    max-width: 550px;
+    height: 480px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 28px;
+    box-shadow: 0 20px 50px rgba(23, 37, 84, 0.18);
+    border: 5px solid white;
+}
+
+.premium-footer {
+    padding: 12px 20px;
+    background: var(--navy);
+    color: #dce2ff;
+    text-align: center;
+    margin-top: auto;
+}
+
+.premium-footer p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 3px 0;
+    color: #dce2ff;
+}
+
+/* Legacy welcome visual elements */
 
 .visual-circle {
     position: absolute;
@@ -508,13 +400,13 @@ form h3 {
 .circle-one {
     width: 370px;
     height: 370px;
-    background: linear-gradient(135deg, #c7eeeb, #d6e8ff);
+    background: linear-gradient(135deg, #dce0ff, #e9eaff);
 }
 
 .circle-two {
     width: 290px;
     height: 290px;
-    border: 1px solid rgba(8, 126, 139, 0.15);
+    border: 1px solid rgba(57, 73, 171, 0.15);
 }
 
 .visual-card {
@@ -522,10 +414,10 @@ form h3 {
     z-index: 2;
     width: 340px;
     padding: 28px;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid white;
+    background: white;
+    border: 1px solid var(--border);
     border-radius: 23px;
-    box-shadow: 0 20px 55px rgba(29, 76, 103, 0.13);
+    box-shadow: var(--shadow);
     text-align: center;
 }
 
@@ -533,7 +425,7 @@ form h3 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: #66808c;
+    color: var(--muted);
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 1.5px;
@@ -556,7 +448,7 @@ form h3 {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(135deg, #d8f3f0, #dceaff);
+    background: var(--lavender-light);
     border-radius: 50%;
 }
 
@@ -568,21 +460,18 @@ form h3 {
     position: absolute;
     right: -5px;
     bottom: -5px;
-    color: var(--blue);
+    color: var(--primary);
     font-size: 37px;
 }
 
 .visual-card h2 {
-    color: var(--dark);
+    color: var(--navy);
     font-size: 25px;
-    line-height: 1.4;
-    margin: 15px 0;
 }
 
 .visual-card p {
     color: var(--muted);
     font-size: 14px;
-    line-height: 1.7;
 }
 
 .visual-divider {
@@ -605,8 +494,6 @@ form h3 {
     font-size: 21px;
 }
 
-/* Floating Badge */
-
 .floating-badge {
     position: absolute;
     z-index: 3;
@@ -618,7 +505,7 @@ form h3 {
     padding: 14px 18px;
     background: white;
     border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(29, 76, 103, 0.12);
+    box-shadow: var(--shadow);
 }
 
 .floating-badge > span {
@@ -627,8 +514,8 @@ form h3 {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #dff5ed;
-    color: #15966d;
+    background: #e5f5ed;
+    color: var(--success);
     border-radius: 50%;
     font-weight: bold;
 }
@@ -639,7 +526,7 @@ form h3 {
 }
 
 .floating-badge strong {
-    color: var(--dark);
+    color: var(--navy);
     font-size: 12px;
 }
 
@@ -649,20 +536,193 @@ form h3 {
     font-size: 11px;
 }
 
-/* Premium Footer */
+/* ==========================================
+   HOME PAGE
+========================================== */
 
-.premium-footer {
-    padding: 20px 25px;
-    background: #123d50;
-    color: #dcecf1;
-    text-align: center;
-    margin-top: auto;
+.home-page {
+    min-height: 100vh;
+    background: var(--background);
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
 }
 
-.premium-footer p {
-    margin: 5px;
+.modern-hero {
+    width: 100%;
+    padding: 65px 5%;
+    background: linear-gradient(135deg, #eef0ff, #f7f8ff, #e9edff);
+}
+
+.home-hero-layout {
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 55px;
+}
+
+.hero-content {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+.hero-label {
+    display: inline-block;
+    color: var(--primary);
+    background: var(--lavender-light);
+    padding: 9px 17px;
+    border-radius: 30px;
     font-size: 12px;
-    color: #dcecf1;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    color: var(--navy);
+    font-size: 48px;
+    line-height: 1.2;
+    margin: 0 0 22px;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: var(--primary);
+}
+
+.hero-content p {
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 530px;
+    margin-bottom: 28px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary), var(--navy));
+    color: white;
+    padding: 15px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 8px 20px rgba(57, 73, 171, 0.2);
+    transition: 0.3s ease;
+}
+
+.hero-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(57, 73, 171, 0.3);
+}
+
+.hero-note {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 24px;
+}
+
+.home-hero-visual {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    max-width: 550px;
+}
+
+.home-hero-image {
+    display: block;
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 25px;
+    border: 6px solid white;
+    box-shadow: 0 20px 45px rgba(23, 37, 84, 0.16);
+}
+
+.home-image-caption {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.home-image-caption span {
+    color: #e46b83;
+    margin-right: 6px;
+}
+
+/* Home Feature Cards */
+
+.features-section {
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+    padding: 65px 5%;
+    text-align: center;
+    background: white;
+}
+
+.features-section h2 {
+    color: var(--navy);
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.features-subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 40px;
+}
+
+.features-container {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background: #fafaff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px 24px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(23, 37, 84, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(23, 37, 84, 0.12);
+}
+
+.feature-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    color: var(--primary);
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
 }
 
 /* ==========================================
@@ -671,7 +731,7 @@ form h3 {
 
 .about-page {
     min-height: 100vh;
-    background: linear-gradient(135deg, #eaf8ff, #d9f3f1, #dceeff);
+    background: linear-gradient(135deg, #f5f6ff, #eef0ff, #ffffff);
 }
 
 .about-hero {
@@ -683,7 +743,8 @@ form h3 {
     justify-content: space-between;
     gap: 40px;
     text-align: left;
-    background: linear-gradient(135deg, #e8f8f7, white);
+    background: white;
+    border: 1px solid var(--border);
     border-radius: 20px;
     box-shadow: var(--shadow);
 }
@@ -694,7 +755,7 @@ form h3 {
 
 .about-label {
     display: inline-block;
-    background: var(--aqua);
+    background: var(--lavender-light);
     color: var(--primary);
     padding: 9px 18px;
     border-radius: 25px;
@@ -704,7 +765,7 @@ form h3 {
 }
 
 .about-intro h1 {
-    color: var(--dark);
+    color: var(--navy);
     font-size: 45px;
     margin: 20px 0;
 }
@@ -721,7 +782,7 @@ form h3 {
 
 .about-highlight {
     flex: 1;
-    background: linear-gradient(135deg, var(--primary), var(--deep));
+    background: linear-gradient(135deg, var(--primary), var(--navy));
     padding: 40px 25px;
     border-radius: 18px;
     text-align: center;
@@ -772,7 +833,7 @@ form h3 {
 }
 
 .about-card {
-    background: linear-gradient(135deg, white, #f0fafa);
+    background: white;
     padding: 35px 25px;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
@@ -814,8 +875,8 @@ form h3 {
 }
 
 .benefits-list div {
-    background: #effafa;
-    color: #34545b;
+    background: var(--lavender-soft);
+    color: var(--text);
     padding: 18px 20px;
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -830,7 +891,7 @@ form h3 {
     max-width: 1100px;
     margin: 50px auto;
     padding: 50px 40px;
-    background: linear-gradient(135deg, var(--primary), var(--deep));
+    background: linear-gradient(135deg, var(--primary), var(--navy));
     border-radius: 20px;
     text-align: center;
     box-shadow: var(--shadow);
@@ -846,7 +907,7 @@ form h3 {
 }
 
 .about-mission h3 {
-    color: #ffe082;
+    color: var(--lavender);
     margin-top: 25px;
 }
 
@@ -856,7 +917,7 @@ form h3 {
 
 .centres-page {
     min-height: 100vh;
-    background: linear-gradient(135deg, #dceeff, #e0f7f4, #eaf8ff);
+    background: linear-gradient(135deg, #f5f6ff, #eef0ff, #ffffff);
 }
 
 .centres-hero {
@@ -868,7 +929,8 @@ form h3 {
     justify-content: space-between;
     gap: 40px;
     text-align: left;
-    background: linear-gradient(135deg, #e8f8f7, white);
+    background: white;
+    border: 1px solid var(--border);
     border-radius: 20px;
     box-shadow: var(--shadow);
 }
@@ -879,7 +941,7 @@ form h3 {
 
 .centres-label {
     display: inline-block;
-    background: var(--aqua);
+    background: var(--lavender-light);
     color: var(--primary);
     padding: 9px 18px;
     border-radius: 25px;
@@ -888,7 +950,7 @@ form h3 {
 }
 
 .centres-intro h1 {
-    color: var(--dark);
+    color: var(--navy);
     font-size: 45px;
     margin: 20px 0;
 }
@@ -905,7 +967,7 @@ form h3 {
 
 .centres-highlight {
     flex: 1;
-    background: linear-gradient(135deg, var(--primary), var(--deep));
+    background: linear-gradient(135deg, var(--primary), var(--navy));
     color: white;
     padding: 40px 25px;
     border-radius: 18px;
@@ -951,7 +1013,7 @@ form h3 {
 }
 
 .centres-card {
-    background: linear-gradient(135deg, white, #f0fafa);
+    background: white;
     padding: 35px 25px;
     border-radius: var(--radius);
     border: 1px solid var(--border);
@@ -977,7 +1039,8 @@ form h3 {
     margin: 60px auto;
     padding: 45px 25px;
     text-align: center;
-    background: linear-gradient(135deg, #e8f8f7, white);
+    background: white;
+    border: 1px solid var(--border);
     border-radius: 20px;
     box-shadow: var(--shadow);
 }
@@ -995,7 +1058,7 @@ form h3 {
 }
 
 .step-card {
-    background: white;
+    background: var(--lavender-soft);
     padding: 30px 20px;
     border-radius: 15px;
     border: 1px solid var(--border);
@@ -1031,7 +1094,7 @@ form h3 {
 
 .contact-page {
     min-height: 100vh;
-    background: linear-gradient(135deg, #eaf8ff, #dceeff, #d9f3f1);
+    background: linear-gradient(135deg, #f5f6ff, #eef0ff, #ffffff);
 }
 
 .contact-hero {
@@ -1043,7 +1106,8 @@ form h3 {
     justify-content: space-between;
     gap: 40px;
     text-align: left;
-    background: linear-gradient(135deg, #e8f8f7, white);
+    background: white;
+    border: 1px solid var(--border);
     border-radius: 20px;
     box-shadow: var(--shadow);
 }
@@ -1054,7 +1118,7 @@ form h3 {
 
 .contact-label {
     display: inline-block;
-    background: var(--aqua);
+    background: var(--lavender-light);
     color: var(--primary);
     padding: 9px 18px;
     border-radius: 25px;
@@ -1063,7 +1127,7 @@ form h3 {
 }
 
 .contact-intro h1 {
-    color: var(--dark);
+    color: var(--navy);
     font-size: 45px;
     margin: 20px 0;
 }
@@ -1080,7 +1144,7 @@ form h3 {
 
 .contact-highlight {
     flex: 1;
-    background: linear-gradient(135deg, var(--primary), var(--deep));
+    background: linear-gradient(135deg, var(--primary), var(--navy));
     padding: 40px 25px;
     border-radius: 18px;
     text-align: center;
@@ -1125,7 +1189,7 @@ form h3 {
 }
 
 .contact-card {
-    background: linear-gradient(135deg, white, #f0fafa);
+    background: white;
     padding: 35px 25px;
     border-radius: var(--radius);
     border: 1px solid var(--border);
@@ -1162,7 +1226,7 @@ form h3 {
     max-width: 1100px;
     margin: 50px auto;
     padding: 45px 35px;
-    background: linear-gradient(135deg, var(--primary), var(--deep));
+    background: linear-gradient(135deg, var(--primary), var(--navy));
     border-radius: 20px;
     text-align: center;
     box-shadow: var(--shadow);
@@ -1178,7 +1242,7 @@ form h3 {
 }
 
 .contact-message h3 {
-    color: #ffe082;
+    color: var(--lavender);
     margin-top: 25px;
 }
 
@@ -1188,7 +1252,7 @@ form h3 {
 
 .register-page {
     min-height: 100vh;
-    background: linear-gradient(135deg, #dceeff, #d9f3f1, #eaf8ff);
+    background: linear-gradient(135deg, #f5f6ff, #eef0ff, #ffffff);
 }
 
 .register-container {
@@ -1196,6 +1260,7 @@ form h3 {
     margin: 40px auto;
     padding: 35px;
     background: white;
+    border: 1px solid var(--border);
     border-radius: 18px;
     box-shadow: var(--shadow);
 }
@@ -1213,7 +1278,7 @@ form h3 {
 }
 
 .register-heading h1 {
-    color: var(--primary);
+    color: var(--navy);
     font-size: 34px;
     margin: 12px 0;
 }
@@ -1223,8 +1288,8 @@ form h3 {
 }
 
 .registration-note {
-    background: #e8f7f7;
-    color: var(--primary);
+    background: var(--lavender-light);
+    color: var(--navy);
     border-left: 4px solid var(--primary);
     padding: 14px 18px;
     margin-top: 20px;
@@ -1235,7 +1300,7 @@ form h3 {
 }
 
 .form-section {
-    background: #f8fcfc;
+    background: #fafaff;
     padding: 25px;
     margin-bottom: 25px;
     border-radius: 12px;
@@ -1254,7 +1319,7 @@ form h3 {
 
 .form-group label {
     display: block;
-    color: #344b50;
+    color: var(--navy);
     font-weight: bold;
     margin-bottom: 9px;
     text-align: left;
@@ -1265,8 +1330,8 @@ form h3 {
 .form-group select {
     width: 100%;
     padding: 13px;
-    border: 1px solid #cbdede;
-    border-radius: 7px;
+    border: 1px solid #d4d9e8;
+    border-radius: 8px;
     font-size: 15px;
     background: white;
 }
@@ -1286,7 +1351,7 @@ form h3 {
 }
 
 .register-actions button {
-    background: linear-gradient(135deg, var(--primary), var(--blue));
+    background: linear-gradient(135deg, var(--primary), var(--navy));
     color: white;
     padding: 14px 28px;
     border-radius: 8px;
@@ -1304,7 +1369,7 @@ form h3 {
 
 .login-page {
     min-height: 100vh;
-    background: linear-gradient(135deg, #e8f7f7, #f5fbfc, #d9f0f0);
+    background: linear-gradient(135deg, #eef0ff, #f8f9ff, #e6eaff);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1323,7 +1388,7 @@ form h3 {
 }
 
 .login-header h1 {
-    color: var(--primary);
+    color: var(--navy);
     font-size: 36px;
     margin-bottom: 8px;
 }
@@ -1336,13 +1401,14 @@ form h3 {
 .login-card {
     background: white;
     padding: 35px;
+    border: 1px solid var(--border);
     border-radius: 18px;
-    box-shadow: 0 12px 40px rgba(0, 80, 90, 0.13);
+    box-shadow: 0 12px 40px rgba(23, 37, 84, 0.13);
     text-align: left;
 }
 
 .login-card h2 {
-    color: var(--dark);
+    color: var(--navy);
     text-align: center;
     margin-bottom: 10px;
 }
@@ -1364,7 +1430,7 @@ form h3 {
 
 .login-card label {
     display: block;
-    color: #344b55;
+    color: var(--navy);
     font-weight: bold;
     margin-bottom: 8px;
 }
@@ -1373,21 +1439,21 @@ form h3 {
     width: 100%;
     padding: 13px;
     margin-bottom: 20px;
-    border: 1px solid #cbdde2;
-    border-radius: 7px;
+    border: 1px solid #d4d9e8;
+    border-radius: 8px;
 }
 
 .login-submit {
     width: 100%;
     padding: 14px;
-    background: linear-gradient(135deg, var(--primary), var(--blue));
+    background: linear-gradient(135deg, var(--primary), var(--navy));
     color: white;
-    border-radius: 7px;
+    border-radius: 8px;
     font-weight: bold;
 }
 
 .login-error {
-    color: #dc3545 !important;
+    color: var(--danger) !important;
     text-align: center;
     font-size: 14px;
     margin-top: 15px;
@@ -1407,10 +1473,10 @@ form h3 {
 ========================================== */
 
 .admin-body {
-    background: #f0f6fa;
+    background: #f3f5fc;
     font-family: Arial, sans-serif;
     margin: 0;
-    color: #263b45;
+    color: var(--text);
 }
 
 .admin-container {
@@ -1420,7 +1486,7 @@ form h3 {
 }
 
 .admin-header {
-    background: linear-gradient(120deg, var(--deep), var(--primary));
+    background: linear-gradient(120deg, var(--navy), var(--primary-dark));
     color: white;
     padding: 25px 30px;
     margin-top: 20px;
@@ -1437,12 +1503,12 @@ form h3 {
     font-size: 32px;
     font-weight: 900;
     color: white !important;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .admin-header p {
     margin-bottom: 0;
-    color: #d9f2f3;
+    color: #e0e5ff;
 }
 
 .admin-header > div:last-child {
@@ -1460,7 +1526,7 @@ form h3 {
 
 .logout-btn {
     background: white;
-    color: var(--primary);
+    color: var(--navy);
     padding: 10px 20px;
     border-radius: 6px;
     text-decoration: none;
@@ -1468,8 +1534,8 @@ form h3 {
 }
 
 .logout-btn:hover {
-    background: #e7f5f5;
-    color: var(--deep);
+    background: var(--lavender-light);
+    color: var(--primary);
 }
 
 .logout-container {
@@ -1487,6 +1553,7 @@ form h3 {
     margin-top: 25px;
     border-radius: 14px;
     box-shadow: var(--shadow);
+    border: 1px solid var(--border);
 }
 
 .dashboard-section h2,
@@ -1506,12 +1573,12 @@ form h3 {
 }
 
 .stat-box {
-    background: linear-gradient(135deg, #e0f5f6, #f4fbfc);
+    background: linear-gradient(135deg, #eef0ff, #fafaff);
     padding: 22px;
     border-radius: 12px;
     text-align: center;
     border-left: 5px solid var(--primary);
-    box-shadow: 0 4px 14px rgba(0, 80, 90, 0.06);
+    box-shadow: 0 4px 14px rgba(23, 37, 84, 0.06);
     transition: 0.3s;
 }
 
@@ -1536,12 +1603,12 @@ form h3 {
 }
 
 .pending-box {
-    border-left-color: #ff9800;
-    background: #fff3e0;
+    border-left-color: #e9a23b;
+    background: #fff7e8;
 }
 
 .not_vaccinated-box {
-    border-left-color: #dc3545;
+    border-left-color: var(--danger);
     background: #ffebee;
 }
 
@@ -1557,7 +1624,7 @@ form h3 {
 .filter-form input,
 .filter-form select {
     padding: 12px;
-    border: 1px solid #cbdde2;
+    border: 1px solid #d4d9e8;
     border-radius: 6px;
     background: white;
 }
@@ -1581,8 +1648,8 @@ form h3 {
 }
 
 .reset-btn {
-    background: #e7eef1;
-    color: #344b55;
+    background: #e9ebf5;
+    color: var(--navy);
     padding: 11px 16px;
     border-radius: 6px;
     text-decoration: none;
@@ -1620,7 +1687,7 @@ form h3 {
 }
 
 .export-btn:hover {
-    background: var(--deep);
+    background: var(--navy);
 }
 
 /* Dashboard Tables */
@@ -1638,7 +1705,7 @@ form h3 {
 }
 
 .admin-table th {
-    background: linear-gradient(120deg, var(--deep), var(--primary));
+    background: linear-gradient(120deg, var(--navy), var(--primary));
     color: white;
     padding: 15px 12px;
     font-size: 14px;
@@ -1646,12 +1713,12 @@ form h3 {
 
 .admin-table td {
     padding: 13px 10px;
-    border-bottom: 1px solid #e2ecef;
+    border-bottom: 1px solid var(--border);
     font-size: 14px;
 }
 
 .admin-table tbody tr:hover {
-    background: #f0f9fa;
+    background: #f5f6ff;
 }
 
 .no-records {
@@ -1687,11 +1754,11 @@ form h3 {
 }
 
 .action-btn:hover {
-    background: var(--deep);
+    background: var(--navy);
 }
 
 .delete-btn {
-    background: #dc3545;
+    background: var(--danger);
 }
 
 .delete-btn:hover {
@@ -1734,7 +1801,7 @@ td form {
 
 .status-form select {
     padding: 8px;
-    border: 1px solid #cbdde2;
+    border: 1px solid #d4d9e8;
     border-radius: 5px;
 }
 
@@ -1765,7 +1832,7 @@ td form {
 .dashboard-section .admin-table td {
     padding: 12px;
     text-align: center;
-    border-bottom: 1px solid #dddddd;
+    border-bottom: 1px solid var(--border);
 }
 
 /* Vaccination Progress */
@@ -1773,7 +1840,7 @@ td form {
 .progress-container {
     width: 100%;
     height: 25px;
-    background: #e0e0e0;
+    background: #e8eaf2;
     border-radius: 20px;
     overflow: hidden;
     margin-top: 15px;
@@ -1828,7 +1895,6 @@ td form {
 
     .premium-hero {
         gap: 30px;
-        padding: 50px 30px;
     }
 
     .premium-content h1 {
@@ -1847,22 +1913,38 @@ td form {
     .contact-cards {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    .home-hero-layout {
+        gap: 30px;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .home-hero-image {
+        height: 360px;
+    }
 }
 
 @media (max-width: 850px) {
 
     .premium-hero {
-        grid-template-columns: 1fr;
+        flex-direction: column;
         gap: 25px;
-        padding: 45px 25px;
+        padding: 35px 0;
+    }
+
+    .premium-content {
+        width: 100%;
     }
 
     .premium-visual {
-        min-height: 440px;
+        width: 100%;
     }
 
-    .floating-badge {
-        right: 0;
+    .premium-hero-image {
+        height: 380px;
     }
 
     .about-hero,
@@ -1882,108 +1964,73 @@ td form {
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
 
-    body {
-        padding: 20px;
-    }
-
-    /* Navigation */
-
-    .navbar {
-        margin: -20px -20px 30px;
-        padding: 15px 18px;
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .navbar ul {
-        justify-content: center;
-        gap: 13px;
-    }
-
-    .navbar a {
-        font-size: 13px;
-    }
-
-    /* Welcome Navigation */
+    /* Welcome */
 
     .premium-nav {
-        min-height: 70px;
-        padding: 0 18px;
-    }
-
-    .brand {
-        font-size: 21px;
-        gap: 8px;
-    }
-
-    .brand-icon {
-        width: 36px;
-        height: 36px;
-        font-size: 21px;
+        padding: 18px 20px;
+        flex-wrap: wrap;
+        gap: 10px;
     }
 
     .nav-tagline {
-        font-size: 8px;
-        letter-spacing: 0.5px;
+        font-size: 10px;
     }
 
-    /* Welcome Hero */
-
     .premium-hero {
-        padding: 35px 20px;
-        gap: 20px;
+        width: 92%;
+        margin: 25px auto;
+        text-align: center;
+    }
+
+    .premium-content {
+        text-align: center;
     }
 
     .premium-content h1 {
-        font-size: 37px;
-        letter-spacing: -0.5px;
+        font-size: 36px;
+        line-height: 1.25;
     }
 
     .premium-description {
-        font-size: 14px;
+        font-size: 15px;
+        line-height: 1.7;
+        margin-left: auto;
+        margin-right: auto;
     }
 
     .premium-trust {
-        gap: 12px;
-        margin-top: 25px;
-    }
-
-    .premium-trust div {
-        font-size: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
     }
 
     .premium-visual {
-        min-height: 410px;
+        padding: 10px 0;
     }
 
-    .visual-card {
-        width: 290px;
-        padding: 23px;
-    }
-
-    .circle-one {
-        width: 310px;
-        height: 310px;
-    }
-
-    .circle-two {
-        width: 260px;
-        height: 260px;
-    }
-
-    .floating-badge {
-        right: -5px;
-        bottom: 5px;
-        padding: 10px;
+    .premium-hero-image {
+        width: 100%;
+        max-width: 500px;
+        height: 350px;
+        border-radius: 22px;
     }
 
     /* Home */
 
     .modern-hero {
-        padding: 25px 10px;
-        min-height: auto;
+        padding: 40px 6%;
+    }
+
+    .home-hero-layout {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .hero-content {
+        text-align: center;
+        width: 100%;
     }
 
     .hero-content h1 {
@@ -1992,13 +2039,30 @@ td form {
 
     .hero-content p {
         font-size: 15px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .home-hero-visual {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .home-hero-image {
+        height: 340px;
+        border-radius: 20px;
+    }
+
+    .features-section {
+        padding: 45px 6%;
     }
 
     .features-container {
         grid-template-columns: 1fr;
+        gap: 18px;
     }
 
-    /* About */
+    /* Other pages */
 
     .about-hero,
     .centres-hero,
@@ -2023,8 +2087,6 @@ td form {
         padding: 25px;
     }
 
-    /* Centres and Contact */
-
     .centres-cards,
     .contact-cards,
     .steps-container {
@@ -2034,7 +2096,7 @@ td form {
     /* Registration */
 
     .register-container {
-        margin: 20px 0;
+        margin: 20px auto;
         padding: 20px;
     }
 
@@ -2082,7 +2144,7 @@ td form {
         margin-top: 18px;
     }
 
-    /* Admin Dashboard */
+    /* Admin */
 
     .admin-container {
         width: 100%;
@@ -2141,5 +2203,214 @@ td form {
     .main-footer {
         margin: 30px -20px -20px;
         margin-top: auto;
+    }
+}
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px;
+    }
+
+    .navbar {
+        margin: -20px -20px 30px;
+        padding: 15px 18px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .navbar ul {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    .navbar a {
+        font-size: 13px;
+    }
+
+    .brand {
+        font-size: 21px;
+        gap: 8px;
+    }
+
+    .brand-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 21px;
+    }
+
+    .nav-tagline {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .premium-content h1 {
+        font-size: 33px;
+    }
+
+    .premium-eyebrow {
+        font-size: 10px;
+    }
+
+    .premium-trust {
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .premium-trust div {
+        font-size: 12px;
+    }
+
+    .premium-hero-image {
+        height: 300px;
+    }
+
+    .premium-footer {
+        padding: 10px 12px;
+    }
+
+    .premium-footer p {
+        font-size: 11px;
+    }
+
+    .hero-content h1 {
+        font-size: 31px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .hero-btn {
+        width: 100%;
+        max-width: 280px;
+        padding: 14px 18px;
+    }
+
+    .home-hero-image {
+        height: 270px;
+        border-radius: 17px;
+    }
+
+    .home-image-caption {
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+        padding: 11px;
+        font-size: 11px;
+    }
+
+    .features-section h2 {
+        font-size: 27px;
+    }
+
+    .features-subtitle {
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .main-footer {
+        padding: 12px 10px;
+    }
+
+    .main-footer p {
+        font-size: 11px;
+    }
+
+    .about-intro h1,
+    .centres-intro h1,
+    .contact-intro h1 {
+        font-size: 30px;
+    }
+
+    .about-mission h2,
+    .contact-message h2 {
+        font-size: 25px;
+    }
+
+    .register-container {
+        padding: 18px;
+    }
+
+    .form-section {
+        padding: 15px;
+    }
+
+    .login-card {
+        padding: 23px 18px;
+    }
+
+    .admin-header h1 {
+        font-size: 24px !important;
+    }
+
+    .admin-header > div:last-child {
+        width: 100%;
+    }
+
+    .records-header > div {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .premium-nav {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .premium-content h1 {
+        font-size: 29px;
+    }
+
+    .premium-description {
+        font-size: 14px;
+    }
+
+    .premium-button {
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+    }
+
+    .premium-hero-image {
+        height: 270px;
+        border-radius: 18px;
+    }
+
+    .premium-trust {
+        gap: 15px;
+    }
+
+    .premium-footer p {
+        font-size: 11px;
+    }
+
+    .circle-one {
+        width: 310px;
+        height: 310px;
+    }
+
+    .circle-two {
+        width: 260px;
+        height: 260px;
+    }
+
+    .visual-card {
+        width: 290px;
+        padding: 23px;
+    }
+
+    .floating-badge {
+        right: -5px;
+        bottom: 5px;
+        padding: 10px;
+    }
+
+    .features-section h2 {
+        font-size: 25px;
     }
 }
