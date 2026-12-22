@@ -2414,3 +2414,192 @@ td form {
         font-size: 25px;
     }
 }
+
+
+/* ==========================================
+   MOBILE LOGIN & CHILD REGISTRATION FORMS
+========================================== */
+
+@media screen and (max-width: 600px) {
+
+    /* ADMIN LOGIN PAGE */
+
+    .login-page {
+        min-height: 100vh;
+        padding: 35px 16px;
+        box-sizing: border-box;
+        align-items: flex-start;
+    }
+
+    .login-container {
+        width: 100%;
+        max-width: 430px;
+        margin: 0 auto;
+    }
+
+    .login-header {
+        margin-bottom: 20px;
+    }
+
+    .login-header h1 {
+        font-size: 30px;
+    }
+
+    .login-header p {
+        font-size: 15px;
+    }
+
+    .login-card {
+        width: 100%;
+        padding: 28px 22px;
+        box-sizing: border-box;
+        border-radius: 18px;
+    }
+
+    .login-card h2 {
+        font-size: 24px;
+    }
+
+    .login-subtitle {
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 22px;
+    }
+
+    .login-card label {
+        display: block;
+        font-size: 15px;
+        margin-bottom: 8px;
+    }
+
+    .login-card input {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 14px;
+        font-size: 16px;
+        box-sizing: border-box;
+        margin-bottom: 18px;
+    }
+
+    .login-submit {
+        width: 100%;
+        min-height: 48px;
+        font-size: 16px;
+    }
+
+    .back-home {
+        display: inline-block;
+        margin-top: 20px;
+        font-size: 14px;
+    }
+
+
+    /* CHILD REGISTRATION PAGE */
+
+    .register-page {
+        padding: 0;
+        overflow-x: hidden;
+    }
+
+    .register-container {
+        width: calc(100% - 28px);
+        max-width: 520px;
+        margin: 25px auto;
+        padding: 22px 17px;
+        box-sizing: border-box;
+        border-radius: 16px;
+    }
+
+    .register-heading {
+        margin-bottom: 24px;
+    }
+
+    .register-heading > span {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .register-heading h1 {
+        font-size: 27px;
+        line-height: 1.3;
+        margin: 10px 0;
+    }
+
+    .register-heading p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .registration-note {
+        font-size: 13px;
+        line-height: 1.6;
+        padding: 13px;
+        margin-top: 16px;
+    }
+
+    .form-section {
+        padding: 20px 15px;
+        margin-bottom: 20px;
+        border-radius: 14px;
+    }
+
+    .form-section h2 {
+        font-size: 19px;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        width: 100%;
+        margin-bottom: 18px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 15px;
+        margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px;
+        font-size: 16px;
+        box-sizing: border-box;
+        border-radius: 9px;
+    }
+
+    .form-group textarea {
+        min-height: 95px;
+        resize: vertical;
+    }
+
+    .register-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        align-items: stretch;
+        margin-top: 24px;
+    }
+
+    .register-actions button {
+        width: 100%;
+        min-height: 50px;
+        font-size: 16px;
+    }
+
+    .register-actions a {
+        text-align: center;
+        font-size: 14px;
+    }
+
+    /* Prevent horizontal scrolling */
+
+    .register-container,
+    .login-container {
+        min-width: 0;
+    }
+
+}
+

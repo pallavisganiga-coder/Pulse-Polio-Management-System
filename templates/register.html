@@ -1,15 +1,24 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+
+    <!-- Mobile responsive settings -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#172554">
+
     <title>Child Registration - Pulse Polio</title>
 
     <link rel="stylesheet"
-    href="{{ url_for('static', filename='css/style.css') }}">
+    href="{{ url_for('static', filename='css/style.css') }}?v=11">
 </head>
 
 <body class="register-page">
 
     <nav class="navbar">
+
         <h2>💙 Pulse Polio</h2>
 
         <ul>
@@ -19,108 +28,194 @@
             <li><a href="{{ url_for('contact') }}">Contact</a></li>
             <li><a href="{{ url_for('login') }}">Login</a></li>
         </ul>
+
     </nav>
 
-    <div class="register-container">
+    <main class="register-container">
 
         <div class="register-heading">
+
             <span>CHILD HEALTH & PROTECTION</span>
+
             <h1>Child Registration</h1>
-            <p>Register your child for a healthier and safer future.</p>
+
+            <p>
+                Register your child for a healthier and safer future.
+            </p>
+
             <div class="registration-note">
                 💙 Please provide accurate parent and child details
                 to complete the vaccination registration.
             </div>
+
         </div>
+
         <form method="POST" action="{{ url_for('register') }}">
 
-            <div class="form-section">
+            <!-- Parent Details -->
+
+            <section class="form-section">
 
                 <h2>👨‍👩‍👧 Parent Details</h2>
 
                 <div class="form-group">
-                    <label>Parent Name</label>
-                    <input type="text" name="parent_name"
-                    placeholder="Enter parent name" required>
+
+                    <label for="parent_name">Parent Name</label>
+
+                    <input
+                        type="text"
+                        id="parent_name"
+                        name="parent_name"
+                        placeholder="Enter parent name"
+                        autocomplete="name"
+                        required
+                    >
+
                 </div>
 
                 <div class="form-group">
-                    <label>Mobile Number</label>
-                    <input type="tel" name="mobile"
-                    placeholder="Enter 10-digit mobile number"
-                    pattern="[0-9]{10}"
-                    maxlength="10"
-                    title="Please enter a valid 10-digit mobile number"
-                    required>
+
+                    <label for="mobile">Mobile Number</label>
+
+                    <input
+                        type="tel"
+                        id="mobile"
+                        name="mobile"
+                        placeholder="Enter 10-digit mobile number"
+                        pattern="[0-9]{10}"
+                        maxlength="10"
+                        inputmode="numeric"
+                        title="Please enter a valid 10-digit mobile number"
+                        required
+                    >
+
                 </div>
 
                 <div class="form-group">
-                    <label>Email Address</label>
-                    <input type="email" name="email"
-                    placeholder="Enter email address" required>
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter email address"
+                        autocomplete="email"
+                        required
+                    >
+
                 </div>
 
                 <div class="form-group">
-                    <label>Address</label>
-                    <textarea name="address"
-                    placeholder="Enter your address"></textarea>
+
+                    <label for="address">Address</label>
+
+                    <textarea
+                        id="address"
+                        name="address"
+                        placeholder="Enter your address"
+                        rows="3"
+                    ></textarea>
+
                 </div>
 
-            </div>
+            </section>
 
-            <div class="form-section">
+            <!-- Child Details -->
+
+            <section class="form-section">
 
                 <h2>👶 Child Details</h2>
 
                 <div class="form-group">
-                    <label>Child Name</label>
-                    <input type="text" name="child_name"
-                    placeholder="Enter child name" required>
+
+                    <label for="child_name">Child Name</label>
+
+                    <input
+                        type="text"
+                        id="child_name"
+                        name="child_name"
+                        placeholder="Enter child name"
+                        required
+                    >
+
                 </div>
 
                 <div class="form-group">
-                    <label>Date of Birth</label>
-                    <input type="date" name="dob"
-                    max="{{ today }}"
-                    required>
+
+                    <label for="dob">Date of Birth</label>
+
+                    <input
+                        type="date"
+                        id="dob"
+                        name="dob"
+                        max="{{ today }}"
+                        required
+                    >
+
                 </div>
 
                 <div class="form-group">
-                    <label>Gender</label>
-                    <select name="gender" required>
+
+                    <label for="gender">Gender</label>
+
+                    <select id="gender" name="gender" required>
+
                         <option value="">Select Gender</option>
                         <option>Male</option>
                         <option>Female</option>
                         <option>Other</option>
+
                     </select>
+
                 </div>
 
                 <div class="form-group">
-                    <label>Vaccination Centre</label>
-                    <select name="centre" required>
+
+                    <label for="centre">Vaccination Centre</label>
+
+                    <select id="centre" name="centre" required>
+
                         <option value="">Choose Centre</option>
+
                         {% for centre in centres %}
                         <option value="{{ centre[0] }}">
                             {{ centre[0] }}
                         </option>
                         {% endfor %}
+
                     </select>
+
                 </div>
 
-            </div>
+            </section>
+
+            <!-- Form Actions -->
 
             <div class="register-actions">
-                <button type="submit">Register Child →</button>
-                <a href="{{ url_for('home') }}">Back to Home</a>
+
+                <button type="submit">
+                    Register Child →
+                </button>
+
+                <a href="{{ url_for('home') }}">
+                    Back to Home
+                </a>
+
             </div>
 
         </form>
 
-    </div>
+    </main>
 
     <footer class="main-footer">
+
         <p>© 2026 Pulse Polio Management System</p>
-        <p>Protecting children through polio vaccination awareness.</p>
+
+        <p>
+            Protecting children through polio vaccination awareness.
+        </p>
+
     </footer>
 
 </body>
