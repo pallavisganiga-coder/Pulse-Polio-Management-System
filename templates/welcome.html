@@ -1,65 +1,117 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Welcome - Pulse Polio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulse Polio | Protect Every Child</title>
 
     <link rel="stylesheet"
-    href="{{ url_for('static', filename='css/style.css') }}?v=7">
+    href="{{ url_for('static', filename='css/style.css') }}?v=10">
 </head>
 
 <body class="welcome-page">
 
-    <nav class="navbar">
-        <h2>💙 Pulse Polio</h2>
+    <nav class="premium-nav">
+        <a href="{{ url_for('welcome') }}" class="brand">
+            <span class="brand-icon">✚</span>
+            <span>Pulse<span class="brand-highlight">Polio</span></span>
+        </a>
+
+        <span class="nav-tagline">CHILD HEALTH & PROTECTION</span>
     </nav>
 
-    <section class="welcome-hero">
+    <main class="premium-hero">
 
-        <div class="welcome-content">
+        <section class="premium-content">
 
-            <span class="welcome-label">
-                CHILD HEALTH & PROTECTION
-            </span>
+            <div class="premium-eyebrow">
+                <span class="live-dot"></span>
+                PROTECTING THE NEXT GENERATION
+            </div>
 
             <h1>
-                Welcome to <br>
-                <span>Pulse Polio</span>
+                Every Child.
+                <span>Every Dose.</span>
+                Every Future.
             </h1>
 
-            <h2>Together Towards a Polio-Free Future!</h2>
-
-            <p>
-                A simple and organised platform for child
-                registration, vaccination centre information
-                and vaccination record management.
+            <p class="premium-description">
+                Together, we can build a healthier tomorrow.
+                Discover vaccination information, register
+                children and support the journey towards a
+                polio-free future.
             </p>
 
-            <div class="welcome-buttons">
-                <a href="{{ url_for('home') }}"
-                    class="welcome-btn primary-btn">
-                    Enter Website →
-                </a>
+            <a href="{{ url_for('home') }}" class="premium-button">
+                Explore Our Website
+                <span>→</span>
+            </a>
+
+            <div class="premium-trust">
+                <div>
+                    <span class="trust-icon">♡</span>
+                    <span>Child First</span>
+                </div>
+
+                <div>
+                    <span class="trust-icon">✓</span>
+                    <span>Care & Protection</span>
+                </div>
             </div>
-        </div>
 
-        <div class="welcome-highlight">
+        </section>
 
-            <div class="welcome-icon">👶💙</div>
+        <section class="premium-visual">
 
-            <h2>Every Child Matters</h2>
+            <div class="visual-circle circle-one"></div>
+            <div class="visual-circle circle-two"></div>
 
-            <p>
-                Protecting children's health through
-                vaccination awareness and organised records.
-            </p>
+            <div class="visual-card">
 
-        </div>
+                <div class="visual-top">
+                    <span>OUR PURPOSE</span>
+                    <span class="visual-symbol">✚</span>
+                </div>
 
-    </section>
+                <div class="child-illustration">
+                    <div class="illustration-circle">
+                        <span>👶</span>
+                    </div>
+                    <div class="heart-symbol">♥</div>
+                </div>
 
-    <footer class="main-footer">
+                <h2>A Healthy Start<br>For Every Child</h2>
+
+                <p>
+                    Small steps today create a healthier
+                    and safer tomorrow.
+                </p>
+
+                <div class="visual-divider"></div>
+
+                <div class="visual-footer">
+                    <span>💙</span>
+                    <span>Protect • Prevent • Care</span>
+                </div>
+
+            </div>
+
+            <div class="floating-badge">
+                <span>✓</span>
+                <div>
+                    <strong>Health Matters</strong>
+                    <small>Every child counts</small>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="premium-footer">
         <p>© 2026 Pulse Polio Management System</p>
-        <p>Protecting children through polio vaccination awareness.</p>
+        <p>Building a healthier, polio-free future.</p>
     </footer>
 
 </body>
